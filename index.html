@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DGS · מערכות סולאריות, מהבקשה לחברת החשמל ועד שהמונה מחובר</title>
+<meta name="description" content="די.גי.אס סולאר: תכנון, רישוי, התקנה ושירות של מערכות סולאריות ואגירה לבתים, עסקים וחקלאות.">
+<meta name="theme-color" content="#0a0f15">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Varela+Round&family=Heebo:wght@300;400;500;700;800&family=Rubik:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0a0f15; --night-2:#121a24; --day:#f4efe6; --paper:#fbf8f2; --ink:#12171d; --ink-2:#4a525b; --ink-3:#6b737c;
+  --line:rgba(18,23,29,.1); --line-d:rgba(244,239,230,.14);
+  --sun:#f29a2e; --sun-ink:#b8650f; --dawn:#ffc98a;
+  --serif:"Frank Ruhl Libre",Georgia,serif; --sans:Rubik,system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
+  --pad:clamp(20px,4vw,56px); --max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--night)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 17px/1.6 var(--sans);color:var(--ink);background:var(--day);overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.in{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+
+/* ---------- type: serif + one bold modern word ---------- */
+.display{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.015em}
+.display b{font-family:var(--sans);font-weight:800;letter-spacing:-.03em}
+h2.display{font-size:clamp(2.2rem,5.2vw,4.6rem)}
+.lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--ink-2);max-width:56ch}
+
+/* ---------- preloader ---------- */
+.pre{display:none}
+.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--night);color:var(--day);
+  clip-path:inset(0 0 0 0);transition:clip-path .9s var(--ease-io)}
+.pre.out{clip-path:inset(0 0 100% 0)}
+.pre-in{display:grid;justify-items:center;gap:18px}
+.pre svg{width:76px;height:76px;overflow:visible}
+.pre circle{fill:none;stroke:var(--sun);stroke-width:2;stroke-dasharray:226;stroke-dashoffset:calc(226 - 226 * var(--k,0));transform:rotate(-90deg);transform-origin:center}
+.pre .core{fill:var(--sun);stroke:none;transform:scale(calc(.2 + var(--k,0) * .8));transform-origin:center;opacity:calc(var(--k,0))}
+.pre-count{font:500 13px/1 var(--mono);letter-spacing:.1em;color:rgba(244,239,230,.7);font-variant-numeric:tabular-nums}
+.pre-name{font:500 13px/1 var(--sans);color:rgba(244,239,230,.45)}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:50;color:var(--day);transition:color .4s var(--ease)}
+.top::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg-top,transparent) 72%,transparent);
+  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);opacity:0;transition:opacity .4s var(--ease),background .4s}
+.top.scrolled::before{opacity:1}
+body.tone-light .top{color:var(--ink);--bg-top:var(--day)}
+body:not(.tone-light) .top{--bg-top:var(--night)}
+.top .in{position:relative;display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:baseline;gap:8px;font:800 22px/1 var(--sans);letter-spacing:-.02em}
+.brand span{font:400 15px/1 var(--serif);opacity:.75;letter-spacing:0}
+.nav{display:flex;gap:18px;font:400 15px/1 "Varela Round",Heebo,sans-serif}
+.nav a{position:relative;padding-block:12px;opacity:.82;transition:opacity .2s}
+.nav a::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.nav a:hover{opacity:1}.nav a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:500 16px/1 var(--sans);
+  transition:transform .16s var(--ease),background .25s,color .25s,border-color .25s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.sun{background:var(--sun);color:#1a1006}
+@media (hover:hover){.btn.sun:hover{background:var(--dawn)}}
+.btn.ghost{border:1px solid currentColor;opacity:.9}
+.btn.ghost:hover{opacity:1;background:color-mix(in srgb,currentColor 8%,transparent)}
+.top .btn{min-height:44px;padding:0 18px;font-size:14px}
+.menu-b{display:none;width:44px;height:44px;border-radius:50%;place-items:center;position:relative;z-index:2}
+.menu-b i{transition:transform .3s var(--ease),box-shadow .2s}
+.menu-open .menu-b i{background:transparent;box-shadow:none}
+.menu-open .menu-b i::before,.menu-open .menu-b i::after{content:"";position:absolute;width:18px;height:1.5px;background:currentColor;left:13px;top:21px}
+.menu-open .menu-b i::before{transform:rotate(45deg)}.menu-open .menu-b i::after{transform:rotate(-45deg)}
+/* phone menu: a sheet that drops from the header, spring-like ease, Esc or a link closes it */
+.sheet{position:fixed;inset:0;z-index:45;background:var(--night);color:var(--day);padding:96px var(--pad) 40px;display:flex;flex-direction:column;gap:32px;
+  clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .5s var(--ease-io),visibility 0s .5s}
+.menu-open .sheet{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .5s var(--ease-io)}
+.menu-open .top{color:var(--day)}
+.menu-open .top::before{opacity:0}
+.sheet nav{display:flex;flex-direction:column;border-top:1px solid var(--line-d)}
+.sheet nav a{display:flex;justify-content:space-between;align-items:baseline;min-height:64px;padding:16px 0;border-bottom:1px solid var(--line-d);font:300 2rem/1.1 var(--serif)}
+.sheet nav a span{font:400 12px var(--mono);opacity:.5}
+.sheet .btn{align-self:flex-start}
+.skip{position:fixed;top:12px;inset-inline-start:12px;z-index:200;background:var(--sun);color:#1a1006;padding:12px 18px;border-radius:999px;font-weight:500;transform:translateY(-200%);transition:transform .2s var(--ease)}
+.skip:focus{transform:none}
+.menu-b i{display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+@media (max-width:860px){.top .in{flex-wrap:wrap;height:auto;padding-block:10px 4px;row-gap:2px}.top .btn,.menu-b{display:none!important}.nav{display:flex;order:3;width:100%;gap:14px;flex-wrap:wrap;font-size:14px;justify-content:flex-start}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;padding-block:8px;flex:none}}
+
+/* ---------- the journey: the opening screen plays the roof by itself; scrolling goes straight on ---------- */
+.journey{position:relative;height:100vh;height:100svh;min-height:560px;background:var(--night);color:var(--day)}
+.stage{position:relative;height:100%;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scrim{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(10,15,21,.72) 0%,rgba(10,15,21,0) 46%),
+  linear-gradient(0deg,rgba(10,15,21,.55) 0%,rgba(10,15,21,0) 38%);transition:opacity .6s}
+.journey.is-day .scrim{background:radial-gradient(ellipse 62% 58% at 100% 100%,rgba(244,239,230,.9),rgba(244,239,230,.55) 40%,rgba(244,239,230,0) 72%)}
+.journey.is-day{color:var(--ink)}
+.journey .fallback{display:none}
+#film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;display:block;background:var(--night)}
+@media (max-width:760px){#film{object-position:34% 50%}}
+
+/* the grid-connection request: a paper card on the empty side of the frame, stamped "approved" */
+.iec{position:absolute;inset-inline-start:var(--pad);top:clamp(136px,18vh,176px);width:min(300px,calc(100% - 2*var(--pad)));z-index:2;
+  background:var(--paper);color:#1b2430;border-radius:6px;padding:20px 22px 22px;direction:rtl;pointer-events:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -12px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.18);
+  opacity:0;transform:translateY(18px) rotate(-1.4deg) scale(.97);transform-origin:top center;
+  transition:opacity .45s var(--ease),transform .7s var(--ease)}
+.iec.on{opacity:1;transform:translateY(0) rotate(-1.4deg) scale(1)}
+.iec.out{opacity:0;transform:translateY(-14px) rotate(-1.4deg) scale(.98);transition-duration:.5s}
+.iec .k{font:500 11px/1 var(--mono);letter-spacing:.06em;color:#6b737c}
+.iec h3{font:600 1.32rem/1.15 var(--serif);margin:8px 0 4px}
+.iec .by{font-size:.8rem;color:#5d6672;padding-bottom:12px;border-bottom:2px solid #1b2430}
+.iec ul{list-style:none;margin-top:12px}
+.iec li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(27,36,48,.16);font-size:.95rem}
+.iec .bx{flex:none;width:20px;height:20px;border:1.6px solid #1b2430;border-radius:3px;display:grid;place-items:center}
+.iec .bx svg{width:16px;height:16px;fill:none;stroke:#23407a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s var(--ease)}
+.iec li.ok .bx svg{stroke-dashoffset:0}
+.iec .stamp{position:absolute;inset-inline-end:16px;bottom:14px;width:104px;height:104px;border-radius:50%;border:4px solid #b0392b;color:#b0392b;
+  display:grid;place-items:center;text-align:center;opacity:0;transform:rotate(-16deg) scale(1.7);
+  transition:opacity .16s linear,transform .32s cubic-bezier(.3,1.4,.5,1)}
+.iec .stamp::before{content:"";position:absolute;inset:5px;border:1.5px solid currentColor;border-radius:50%}
+.iec .stamp b{display:block;font:700 1.55rem/1 var(--sans)}
+.iec .stamp i{display:block;font:500 9.5px/1 var(--mono);font-style:normal;margin-top:5px}
+.iec.stamped .stamp{opacity:.88;transform:rotate(-16deg) scale(1)}
+.iec .sig{height:44px}
+@media (max-height:760px) and (min-width:761px){.iec{top:124px;scale:.84}}
+@media (max-width:760px){.iec{top:76px;width:232px;padding:14px 16px 16px;scale:.92}.iec h3{font-size:1.08rem}.iec li{padding:6px 0;font-size:.86rem}.iec .stamp{width:84px;height:84px}.iec .stamp b{font-size:1.25rem}.iec .sig{height:30px}}
+.journey.no-3d .iec,.journey.still .iec{display:none}
+
+.hero-t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-top:72px;pointer-events:none}
+.hero-t .in{width:100%}
+.hero-t h1{font-size:clamp(2.7rem,7.4vw,7rem);max-width:13ch}
+.hero-t h1 b{color:var(--sun)}
+.hero-t .lead{color:rgba(244,239,230,.78);margin-top:28px;max-width:44ch}
+.journey.is-day .hero-t .lead{color:var(--ink-2)}
+.hero-t .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;pointer-events:auto}
+.cue{position:absolute;inset:auto 0 28px;display:flex;justify-content:center;gap:12px;align-items:center;color:rgba(244,239,230,.6)}
+.cue i{display:block;width:1px;height:36px;background:linear-gradient(currentColor,transparent);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.caps{position:absolute;inset:auto 0 0;pointer-events:none;list-style:none}
+.cap{position:absolute;inset-inline-start:var(--pad);bottom:clamp(40px,10vh,110px);max-width:min(440px,calc(100% - 2*var(--pad)));
+  opacity:0;transform:translateY(14px);will-change:opacity,transform}
+.cap .n{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--sun)}
+.cap .n::after{content:"";width:40px;height:1px;background:currentColor;opacity:.6}
+.journey.is-day .cap .n{color:var(--sun-ink)}
+.cap h2{font:300 clamp(2rem,3.8vw,3.4rem)/1.04 var(--serif);letter-spacing:-.01em}
+.cap h2 b{font:800 1em/1 var(--sans);letter-spacing:-.03em}
+.cap p{margin-top:14px;font-size:clamp(1rem,1.25vw,1.12rem);opacity:.82}
+.count{position:absolute;inset:96px var(--pad) auto auto;display:flex;gap:6px;align-items:center;opacity:0;transition:opacity .4s}
+.count.on{opacity:.7}
+.count b{font-weight:500}
+.ill{opacity:.5}
+.ctl{position:absolute;inset:auto auto 20px var(--pad);display:flex;align-items:center;gap:8px;direction:rtl}
+.ctl button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);
+  background:color-mix(in srgb,var(--night) 35%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:inherit;font:500 13px/1 var(--sans);cursor:pointer;
+  transition:transform .16s var(--ease),background .2s}
+.journey.is-day .ctl button{background:color-mix(in srgb,var(--day) 55%,transparent)}
+.ctl button:active{transform:scale(.97)}
+.ctl button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.ctl svg{width:14px;height:14px}
+.ctl .ill{margin-inline-start:6px}
+@media (max-width:760px){.cue{display:none}.ctl .ill{display:none}.ctl{inset:auto auto 16px var(--pad)}}
+
+/* static journey: no WebGL, weak phone, or reduced motion */
+.journey.no-3d,.journey.still{height:auto}
+.journey.no-3d .stage,.journey.still .stage{position:relative;height:auto;overflow:visible}
+.journey.no-3d #scene,.journey.no-3d .scrim{display:none}
+.journey.no-3d .fallback{display:block;position:relative}
+.fallback img{width:100%;height:min(78vh,760px);object-fit:cover;opacity:.55}
+.journey.no-3d .hero-t,.journey.still .hero-t{position:absolute;top:0;bottom:auto;height:min(78vh,760px)}
+.journey.still #scene{position:relative;height:min(78vh,760px)}
+.journey.still .scrim{opacity:1;height:min(78vh,760px)}
+.journey.no-3d .caps,.journey.still .caps{position:relative;display:grid;gap:44px;padding:64px var(--pad) 96px;max-width:var(--max);margin-inline:auto;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));background:var(--day);color:var(--ink)}
+.journey.no-3d .caps{max-width:none;padding-inline:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)))}
+.journey.no-3d .cap,.journey.still .cap{position:static;opacity:1;transform:none;max-width:none}
+.journey.no-3d .cap .n,.journey.still .cap .n{color:var(--sun-ink)}
+.journey.no-3d .cap h2,.journey.still .cap h2{font-size:clamp(1.6rem,2.4vw,2.1rem)}
+.journey.no-3d .count,.journey.still .count,.journey.no-3d .cue,.journey.still .cue,.journey.no-3d .ctl,.journey.still .ctl{display:none}
+.journey.still{background:var(--day)}
+.js .journey.has-3d .fallback{display:none}
+
+/* ---------- light sections ---------- */
+section{padding-block:clamp(80px,12vw,160px)}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--sun-ink);margin-bottom:22px}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+
+/* numbers: figures roll like a counter */
+.nums{padding-block:clamp(56px,7vw,96px);border-bottom:1px solid var(--line)}
+.nums ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.nums li{border-inline-start:1px solid var(--line);padding-inline-start:24px}
+.fig{display:flex;align-items:baseline;gap:8px;font:300 clamp(3rem,6vw,5.4rem)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fig small{font:500 15px/1 var(--sans);letter-spacing:0;color:var(--ink-2)}
+.reel{display:inline-flex;direction:ltr}
+.reel .d{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.reel .d span{display:flex;flex-direction:column;transition:transform 1.4s var(--ease);transition-delay:var(--dl,0s)}
+.reel .d span i{font-style:normal;height:1em}
+.nums .k{margin-top:14px;color:var(--ink-2);font-size:15px}
+@media (max-width:860px){.nums ul{grid-template-columns:1fr 1fr;row-gap:40px}}
+
+/* services: an editorial index, one row per kind of building */
+.svc-head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.svc{list-style:none;border-top:1px solid var(--ink)}
+.svc .row{position:relative;display:grid;grid-template-columns:72px 1.1fr 1.3fr 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);isolation:isolate}
+.svc .row::before{content:"";position:absolute;inset:0 -16px;z-index:-1;background:var(--paper);border-radius:14px;transform:scaleY(.6);opacity:0;transition:transform .45s var(--ease),opacity .3s}
+.svc .row:hover::before,.svc li.open .row::before{transform:none;opacity:1}
+.svc .i{color:var(--ink-3)}
+.svc h3{font:300 clamp(1.7rem,3vw,2.6rem)/1.05 var(--serif);letter-spacing:-.01em;transition:transform .45s var(--ease)}
+.svc .row:hover h3{transform:translateX(-10px)}
+.svc p{color:var(--ink-2)}
+.svc .go{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,color .3s,transform .45s var(--ease)}
+.svc .go svg{width:16px;height:16px}
+.svc .row:hover .go{background:var(--ink);color:var(--day);transform:rotate(-45deg)}
+.rent{margin-top:32px;color:var(--ink-2)}
+.rent a{color:var(--ink);border-bottom:1px solid var(--sun);padding-bottom:1px}
+@media (max-width:860px){.svc-head{grid-template-columns:1fr}.svc .row{grid-template-columns:44px 1fr 32px;row-gap:6px}.svc p{grid-column:2}.svc .go{grid-row:1;grid-column:3;width:32px;height:32px}}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(16px,2vw,28px);margin-top:56px}
+.proj-grid .side{display:grid;gap:clamp(16px,2vw,28px)}
+.pc{display:block}
+.ph{position:relative;overflow:hidden;border-radius:6px;background:#e7e0d3}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:220% 100%;animation:shim 1.4s linear infinite}
+.ph.ok::after{display:none}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.ph img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.ph.ok img{opacity:1;transform:none}
+.pc:hover .ph.ok img{transform:scale(1.035)}
+.big .ph{aspect-ratio:4/5}
+.side .ph{aspect-ratio:16/10}
+.pc .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:16px}
+.pc h3{font:400 clamp(1.4rem,2vw,1.8rem)/1.1 var(--serif)}
+.pc .tag{color:var(--ink-3)}
+.pc p{color:var(--ink-2);margin-top:6px;max-width:48ch}
+@media (max-width:860px){.proj-grid{grid-template-columns:1fr}.big .ph{aspect-ratio:4/3}}
+
+/* places: a real map of the centre and north, one sun dot per place */
+.places{background:var(--paper);border-block:1px solid var(--line);padding-block:clamp(72px,10vw,140px)}
+.places-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.places .lead{margin-top:20px}
+.plist{list-style:none;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;border-top:1px solid var(--line)}
+.plist li{border-bottom:1px solid var(--line)}
+.plist button,.plist .nodot{width:100%;display:flex;align-items:baseline;gap:12px;padding:14px 0;min-height:48px;text-align:start;font:400 clamp(1.05rem,1.5vw,1.25rem)/1.3 var(--serif);color:var(--ink);transition:color .2s var(--ease)}
+.plist .mono{color:var(--ink-3);min-width:2ch;transition:color .2s var(--ease)}
+.plist .nodot{color:var(--ink-2)} .plist .nodot small{margin-inline-start:auto;color:var(--ink-3)}
+.plist button:hover,.plist button.on,.plist button:focus-visible{color:var(--sun-ink)}
+.plist button:hover .mono,.plist button.on .mono{color:var(--sun-ink)}
+.map{position:relative}
+.map svg{display:block;width:100%;height:auto;color:rgba(18,23,29,.09)}
+.map .sea{opacity:1}
+.map .nb{fill:none;stroke:rgba(18,23,29,.16);stroke-width:1;stroke-dasharray:3 4}
+.map .land{fill:#ebe3d3;stroke:#ebe3d3;stroke-width:.8;stroke-linejoin:round}
+.map .sea-l{font:italic 300 22px var(--serif);fill:rgba(18,23,29,.32);text-anchor:middle;letter-spacing:.04em}
+.map .city circle{fill:rgba(18,23,29,.4)}
+.map svg text{direction:rtl;unicode-bidi:plaintext}
+.map .city text{font:400 13px var(--sans);fill:rgba(18,23,29,.5);text-anchor:start}
+.pt{cursor:pointer}
+.pt .dot{fill:var(--sun);stroke:var(--paper);stroke-width:2}
+.pt .halo{fill:var(--sun);opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .25s var(--ease),transform .35s var(--ease)}
+.pt .lbl{font:500 15px var(--sans);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;opacity:0;transition:opacity .2s var(--ease)}
+.pt.on .halo{opacity:.22;transform:scale(1)} .pt.on .lbl{opacity:1} .pt.on .dot{fill:var(--sun-ink)}
+.js .map:not(.on) .pt .dot{transform:scale(0)}
+.pt .dot{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease) calc(var(--i) * 70ms + 200ms),fill .2s}
+.map figcaption{margin-top:14px;color:var(--ink-3)}
+@media (max-width:860px){.places-in{grid-template-columns:1fr}.map{order:-1}}
+@media (max-width:420px){.plist{column-gap:16px}.plist button,.plist .nodot{font-size:1rem;gap:8px}}
+@media (prefers-reduced-motion:reduce){.pt .dot,.pt .halo{transition:none}.js .map:not(.on) .pt .dot{transform:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.facts{list-style:none;margin-top:40px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.facts li{padding:20px 0;border-bottom:1px solid var(--line)}
+.facts li:nth-child(odd){padding-inline-end:20px}
+.facts b{display:block;font:500 16px/1.3 var(--sans)}
+.facts span{color:var(--ink-2);font-size:15px}
+.about .ph{aspect-ratio:4/5}
+.cap-img{display:flex;justify-content:space-between;margin-top:12px;color:var(--ink-3)}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* closing: back to night */
+.end{background:var(--night);color:var(--day);padding-block:clamp(96px,14vw,180px) 40px}
+.end h2{font-size:clamp(2.6rem,6.4vw,6rem);max-width:14ch}
+.end h2 b{color:var(--sun)}
+.end .lead{color:rgba(244,239,230,.72);margin-top:24px}
+.end .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:clamp(80px,10vw,140px);padding-top:24px;border-top:1px solid var(--line-d);color:rgba(244,239,230,.5)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .cue i,.ph::after{animation:none}
+  .reel .d span,.svc .row::before,.svc h3,.ph img{transition:none}
+}
+@media (prefers-contrast:more){:root{--ink-2:#2c333a;--ink-3:#3d444c}.top::before{backdrop-filter:none;background:var(--bg-top)}}
+@media (prefers-reduced-motion:reduce){.sheet,.menu-open .sheet{transition:none}}
+@media (prefers-reduced-transparency:reduce){.top::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg-top)}}
+
+/* ===== Glass & Dawn (David, 10.12.2026): the house film stays as it was; below it the page sits on a dawn sky
+   in the logo's colours (navy, steel blue, copper, peach) and every section is a frosted-glass card ===== */
+:root{--sans:Heebo,system-ui,sans-serif;--serif:"Varela Round",Heebo,system-ui,sans-serif;
+  --mono:Heebo,system-ui,sans-serif;--sun:#f39a3d;--sun-ink:#a8561a;--dawn:#f3c08a;--ink:#0b2f46;--ink-2:#2c516b;--ink-3:#557489;--line:rgba(11,47,70,.13);
+  --paper:rgba(255,255,255,.5);--glass:rgba(255,255,255,.5);--glass-e:rgba(255,255,255,.32)}
+html{background:#efe3d6}
+body{background:transparent}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#f1e4d6 0%,#e4e2df 30%,#d3dde4 58%,#d9d6d2 80%,#ecd3bb 100%)}
+.sky i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.28}
+.sky i:first-child{background:#f39a3d;bottom:-28vmax;left:-14vmax;animation:drift 16s ease-in-out infinite alternate}
+.sky i:last-child{background:#3b8fc0;top:-28vmax;right:-14vmax;animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(8vmax,-6vmax)}}
+.brand{align-items:center}
+.brand img{width:40px;height:auto;margin-inline-end:4px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+body.tone-light .top{--bg-top:rgba(255,255,255,.6)}
+.sheet{background:linear-gradient(170deg,#0b2f46,#2b5f7e 60%,#7a6a6a)}
+.display{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.display b{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;color:var(--sun-ink)}
+.hero-t h1 b,.end h2 b{color:var(--sun)}
+.cap h2,.cap h2 b{font-family:var(--serif);font-weight:400}
+.cap h2 b{color:var(--sun)}
+.journey.is-day .cap h2 b{color:var(--sun-ink)}
+.fig,.svc h3,.pc h3,.plist button,.plist .nodot,.sheet nav a{font-family:var(--serif);font-weight:400}
+.kicker{color:var(--sun-ink)}
+.mono,.cap .n,.iec .k,.pre-count{font-family:var(--mono);letter-spacing:0;font-weight:500}
+.mono{font-size:13px}
+.cap .n,.count{display:none!important}
+/* the cards */
+.nums,main>section{padding-block:clamp(12px,1.6vw,22px);background:none;border:0}
+.nums{padding-top:clamp(20px,3vw,40px)}
+#projects{padding-top:clamp(12px,1.6vw,22px)!important}
+.places{background:none;border:0}
+.nums>.in,main>section>.in{width:min(var(--max),calc(100% - 2*var(--pad)));padding:clamp(26px,5vw,64px);border-radius:32px;
+  background:var(--glass);border:1px solid var(--glass-e);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 24px 60px -30px rgba(5,22,36,.35)}
+.nums li{border-color:var(--line)}
+.svc{border-top-color:rgba(11,47,70,.5)}
+.svc .row::before{background:rgba(255,255,255,.65)}
+.svc .go{border-color:rgba(11,47,70,.2);background:rgba(255,255,255,.4)}
+.ph{border-radius:20px;background:rgba(255,255,255,.4)}
+.map .land{fill:rgba(11,47,70,.1);stroke:rgba(11,47,70,.1)}
+.pt .dot{stroke:#fff}.pt .lbl{stroke:#fff}
+.btn.sun{background:linear-gradient(180deg,#f7ad55,#e5852c);color:#1a0d02;box-shadow:0 8px 24px -10px rgba(229,133,44,.8)}
+.ctl button{display:none}
+/* the band under the film takes the colour of the film's bottom edge, live, so day, dusk and night all flow into the page */
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:26%;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgb(var(--edge,214 205 195) / 0),rgb(var(--edge,214 205 195) / .55) 60%,rgb(var(--edge,214 205 195)))}
+.hero-t,.caps,.count,.ctl{z-index:1}
+.journey.still .stage::after,.journey.no-3d .stage::after{display:none}
+.nums{padding-top:clamp(120px,22vh,220px)!important;background:linear-gradient(180deg,rgb(var(--edge,214 205 195)) 0,rgb(var(--edge,214 205 195) / .6) 25%,rgb(var(--edge,214 205 195) / .2) 60%,rgb(var(--edge,214 205 195) / 0) 85%)!important}
+.end{background:none;padding-bottom:clamp(20px,3vw,40px)}
+.end>.in{background:rgba(8,32,50,.55)!important;border-color:rgba(255,255,255,.18)!important;color:var(--day)}
+.foot{margin-top:clamp(48px,7vw,96px)}
+@media (max-width:600px){.nums>.in,main>section>.in{border-radius:24px;width:calc(100% - 24px)}}
+@media (prefers-reduced-motion:reduce){.sky i{animation:none}}
+@media (prefers-reduced-transparency:reduce){.nums>.in,main>section>.in{backdrop-filter:none;-webkit-backdrop-filter:none;background:#f4f1ec}.end>.in{background:#0b2f46!important}}
+
+/* dropdowns under שירותים / פרויקטים: open on hover or keyboard focus, glass panel */
+.dd{position:relative;display:flex}
+.ddm{position:absolute;top:100%;right:-12px;z-index:60;min-width:210px;display:grid;padding:8px;border-radius:18px;color:#0b2f46;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 44px -18px rgba(5,22,36,.45);
+  opacity:0;visibility:hidden;transform:translateY(6px) scale(.98);transform-origin:top right;
+  transition:opacity .18s cubic-bezier(.23,1,.32,1),transform .22s cubic-bezier(.23,1,.32,1),visibility 0s .22s}
+.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+@media (hover:hover){.dd:hover .ddm{opacity:1;visibility:visible;transform:none;transition-delay:0s}}
+.nav .ddm a{display:block;padding:10px 14px;border-radius:12px;opacity:.85;white-space:nowrap;font-size:15px;transition:background .15s,opacity .15s}
+.nav .ddm a::after{display:none}
+.nav .ddm a:hover,.nav .ddm a:focus-visible{background:rgba(243,154,61,.16);opacity:1}
+[id]{scroll-margin-top:110px}
+@media (hover:none){.ddm{display:none}}
+
+/* services rows open in place */
+.svc .row{width:100%;text-align:right;cursor:pointer;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid rgba(11,47,70,.14)}
+.svc .go svg{transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.svc li.open .go{background:var(--ink);color:#fff}.svc li.open .go svg{transform:rotate(-90deg)}
+.svc .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.23,1,.32,1)}
+.svc .more>div{overflow:hidden}
+.svc li.open .more{grid-template-rows:1fr}
+.more-in{display:grid;grid-template-columns:1fr 260px;gap:12px 32px;align-items:center;padding:24px 96px 28px 56px;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .4s cubic-bezier(.23,1,.32,1)}
+.svc li.open .more-in{opacity:1;transform:none;transition-delay:.08s}
+.more-in.noimg{grid-template-columns:1fr}
+.more-in .ticks{list-style:none;display:grid;gap:10px;color:var(--ink-2)}
+.more-in .ticks li{position:relative;padding-inline-start:20px}
+.more-in .ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.more-in img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;grid-row:span 2}
+.more-go{justify-self:start;color:var(--sun-ink);font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px}
+@media (max-width:860px){.more-in{grid-template-columns:1fr;padding:16px 0 24px 0}.more-in img{grid-row:auto;order:-1}}
+@media (prefers-reduced-motion:reduce){.svc .more,.more-in{transition:none}}
+
+/* page transition: the tab underline glides to the new tab, the page slides the same way (cross-document view transitions) */
+.nav .uline{position:absolute;inset:auto 0 4px;height:1.5px;border-radius:2px;background:var(--sun);pointer-events:none}
+.nav a[aria-current]::after{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/environments/RoomEnvironment.js":"./vendor/RoomEnvironment.js"}}</script>
+<script>(function(){var O=["home","services","process","projects","about","contact"];
+function ix(u){var p=new URL(u,location.href).pathname.split("/").pop()||"index.html";p=p.replace(".html","");if(p==="index")p="home";if(p.indexOf("service-")===0)p="services";if(p.indexOf("project-")===0)p="projects";var i=O.indexOf(p);return i<0?0:i}
+function t(vt,a,b){vt.types.add(b>=a?"fwd":"back")}
+addEventListener("pageswap",function(e){if(e.viewTransition&&e.activation&&e.activation.entry)t(e.viewTransition,ix(location.href),ix(e.activation.entry.url))});
+addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation&&navigation.activation&&navigation.activation.from)t(e.viewTransition,ix(navigation.activation.from.url),ix(location.href))});})();</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"*.html"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+
+<div class="pre" aria-hidden="true">
+  <div class="pre-in">
+    <svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="36"/><circle class="core" cx="38" cy="38" r="14"/></svg>
+    <div class="pre-count">000</div>
+    <div class="pre-name">די.גי.אס סולאר</div>
+  </div>
+</div>
+
+<a class="skip" href="#after-journey">דלג על ההדמיה</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#top" aria-label="DGS, לראש העמוד"><img src="img/mark-dgs.png" alt="" width="40" height="37">DGS<span>סולאר</span></a>
+    <nav class="nav" aria-label="ראשי"><div class="dd"><a href="services.html">שירותים</a><div class="ddm" role="group" aria-label="שירותים"><a href="service-home.html">בית פרטי</a><a href="service-business.html">עסקים ומוסדות</a><a href="service-farm.html">חקלאות</a><a href="service-storage.html">אגירה</a><a href="service-rent.html">השכרת גג</a></div></div><a href="process.html">איך זה עובד</a><div class="dd"><a href="projects.html">פרויקטים</a><div class="ddm" role="group" aria-label="פרויקטים"><a href="project-nir-etzion.html">קיבוץ ניר עציון</a><a href="project-har-bracha.html">הר ברכה</a><a href="project-leshem.html">לשם</a><a href="project-calves.html">בית גידול עגלים</a><a href="project-atarot.html">עטרות</a><a href="project-farms.html">מבנים חקלאיים</a><a href="projects.html#more">עוד יישובים ומוסדות</a></div></div><a href="about.html">מי אנחנו</a><a href="contact.html">צור קשר</a></nav>
+    <a class="btn sun" href="contact.html">בדיקת גג</a>
+    <button class="menu-b" type="button" aria-label="פתיחת התפריט" aria-expanded="false" aria-controls="sheet"><i></i></button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" aria-label="תפריט" inert>
+  <nav aria-label="תפריט בטלפון">
+    <a href="services.html">שירותים</a><a href="process.html">איך זה עובד</a><a href="projects.html">פרויקטים</a><a href="about.html">מי אנחנו</a><a href="contact.html">צור קשר</a>
+  </nav>
+  <a class="btn sun" href="contact.html">בדיקת גג</a>
+</div>
+
+<div class="sky" aria-hidden="true"><i></i><i></i></div>
+<main id="top">
+  <div class="journey" id="journey" data-tone="dark">
+    <div class="stage">
+      <video id="film" muted playsinline preload="auto" poster="video/first.jpg" aria-hidden="true"></video>
+      <div class="fallback"><img src="img/hero.jpg" alt="פאנלים סולאריים שהקימה DGS על גג מבנה ציבור בלשם"></div>
+      <div class="scrim"></div>
+
+      <div class="iec" aria-hidden="true">
+        <div class="k">טופס בקשה</div>
+        <h3>בקשה לחיבור מערכת סולארית לרשת</h3>
+        <div class="by">מוגש על ידי DGS בשם הלקוח</div>
+        <ul>
+          <li><span>פאנלים סולאריים</span><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3L13 4"/></svg></span></li>
+          <li><span>ממיר</span><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3L13 4"/></svg></span></li>
+          <li><span>מונה דו-כיווני</span><span class="bx"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3L13 4"/></svg></span></li>
+        </ul>
+        <div class="sig"></div>
+        <div class="stamp"><div><b>אושר</b><i>לחיבור לרשת</i></div></div>
+      </div>
+
+      <div class="hero-t" data-a="0" data-b=".109">
+        <div class="in">
+          <h1 class="display">מהבקשה לחברת החשמל ועד שהמונה <b>מחובר</b></h1>
+          <p class="lead">תכנון, רישוי, התקנה ושירות של מערכות סולאריות לבתים, לעסקים ולחקלאות. איש קשר אחד לאורך כל הדרך, ואת הבירוקרטיה אנחנו עושים.</p>
+          <div class="ctas">
+            <a class="btn sun" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg>שליחת וואטסאפ</a>
+            <a class="btn ghost" href="#journey-steps">איך זה עובד</a>
+          </div>
+        </div>
+      </div>
+      <div class="cue mono" aria-hidden="true"><i></i>גללו לאתר</div>
+
+      <div class="count mono" aria-hidden="true"><b class="cn">01</b><span>/ 06</span></div>
+
+      <ol class="caps" id="journey-steps" aria-label="שלבי העבודה">
+        <li class="cap" data-a=".109" data-b=".208"><div class="n mono">01 · אנחנו</div><h2>סיור <b>ומדידה</b></h2><p>מהנדס מגיע לשטח, מודד את הגג ומסמן את אזור העבודה. התכנון נבנה לפי מה שיש בפועל.</p></li>
+        <li class="cap" data-a=".208" data-b=".355"><div class="n mono">02 · אנחנו</div><h2>את הניירת <b>אנחנו</b> עושים</h2><p>מגישים את הבקשה לחברת החשמל ומתאמים מול הרשויות. אתם משלמים רק את האגרות.</p></li>
+        <li class="cap" data-a=".355" data-b=".492"><div class="n mono">03 · אנחנו</div><h2>קונסטרוקציה <b>לפי המבנה</b></h2><p>הצוותים שלנו מתקינים את המסילות לפי התכנון ההנדסי. רפת, לול או מבנה ציבור, לכל אחד פתרון משלו.</p></li>
+        <li class="cap" data-a=".492" data-b=".71"><div class="n mono">04 · אנחנו</div><h2>פאנל אחרי <b>פאנל</b></h2><p>הפאנלים עולים שורה אחרי שורה, ומתחברים לממיר.</p></li>
+        <li class="cap" data-a=".71" data-b=".891"><div class="n mono">05 · אנחנו</div><h2>בדיקה <b>וחיבור</b></h2><p>בודק מוסמך בודק את המערכת וחותם על תקינותה. משלימים את הרישוי ומחברים מונים.</p></li>
+        <li class="cap" data-a=".891" data-b="1.1"><div class="n mono">06 · מכאן</div><h2>הגג <b>מייצר</b> חשמל</h2><p>ניטור מרחוק, טכנאי בכל הארץ תוך 3 ימי עסקים ואחריות של 36 חודשים על ההתקנה.</p></li>
+      </ol>
+      <div class="ctl" role="group" aria-label="שליטה בהדמיה">
+        <button type="button" data-c="toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5l11 7-11 7z" style="display:none"/></svg><span>השהיה</span></button>
+        <button type="button" data-c="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg><span>מההתחלה</span></button>
+        <span class="ill mono" aria-hidden="true">הדמיה להמחשה, לא צילום של פרויקט</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nums" id="after-journey" tabindex="-1" data-tone="light">
+    <div class="in">
+      <ul>
+        <li class="rv"><div class="fig"><span class="reel" data-to="12"></span><small>שנים</small></div><div class="k">ניסיון בתחום</div></li>
+        <li class="rv"><div class="fig"><span class="reel" data-to="50" data-pre="~"></span><small>MW</small></div><div class="k">הוקמו בין 2019 ל-2024</div></li>
+        <li class="rv"><div class="fig"><span class="reel" data-to="36"></span><small>חודשים</small></div><div class="k">אחריות על ההתקנה</div></li>
+        <li class="rv"><div class="fig"><span class="reel" data-to="3"></span><small>ימי עסקים</small></div><div class="k">עד שטכנאי מגיע</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="services" data-tone="light">
+    <div class="in">
+      <div class="svc-head">
+        <div><div class="kicker mono">שירותים</div><h2 class="display rv">כל מבנה צריך <b>מערכת אחרת</b></h2></div>
+        <p class="lead rv">מהגג של הבית ועד הרפת של הקיבוץ, כל מערכת מתוכננת לפי השטח, הקונסטרוקציה והשימוש בחשמל.</p>
+      </div>
+      <ul class="svc">
+        <li class="rv"><button class="row" type="button" aria-expanded="false" aria-controls="svc-home"><span class="i mono">01</span><h3>בית פרטי</h3><p>מערכת על הגג, בלי להתעסק עם חברת החשמל</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3m4-4L3 8l4 4"/></svg></span></button><div class="more" id="svc-home"><div><div class="more-in"><ul class="ticks"><li>סיור בבית ותכנון לפי הגג</li><li>רישוי מלא מול חברת החשמל</li><li>ניטור מרחוק אחרי החיבור</li></ul><img src="img/hero-800.jpg" alt="פאנלים סולאריים על גג" loading="lazy"><a class="more-go" href="service-home.html">לכל הפרטים על השירות ←</a></div></div></div></li>
+        <li class="rv"><button class="row" type="button" aria-expanded="false" aria-controls="svc-business"><span class="i mono">02</span><h3>עסקים ומוסדות</h3><p>גגות מסחריים, מבני ציבור, ישיבות ומוסדות חינוך</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3m4-4L3 8l4 4"/></svg></span></button><div class="more" id="svc-business"><div><div class="more-in"><ul class="ticks"><li>מערכות גדולות על כמה מבנים במקביל</li><li>תיאום מול הרשות המקומית ומשרד האנרגיה</li><li>מחלקת מימון לתכנון כלכלי וגיוס כספים</li></ul><img src="img/har-bracha-800.jpg" alt="מערכת סולארית על מבנה ציבור בהר ברכה" loading="lazy"><a class="more-go" href="service-business.html">לכל הפרטים על השירות ←</a></div></div></div></li>
+        <li class="rv"><button class="row" type="button" aria-expanded="false" aria-controls="svc-farm"><span class="i mono">03</span><h3>חקלאות</h3><p>לולים, רפתות וכרמים, עם פתרון הנדסי לכל מבנה</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3m4-4L3 8l4 4"/></svg></span></button><div class="more" id="svc-farm"><div><div class="more-in"><ul class="ticks"><li>פתרונות הנדסיים להתקנה על מבנים חקלאיים</li><li>הגדלת חיבור החשמל כשצריך</li><li>מערכות של מאות קילוואט ועד מגה וואט</li></ul><img src="img/nir-etzion-800.jpg" alt="מערכת סולארית על רפת בקיבוץ ניר עציון" loading="lazy"><a class="more-go" href="service-farm.html">לכל הפרטים על השירות ←</a></div></div></div></li>
+        <li class="rv"><button class="row" type="button" aria-expanded="false" aria-controls="svc-storage"><span class="i mono">04</span><h3>אגירת אנרגיה</h3><p>סוללות לשעות היקרות, וחשמל גם בהפסקות</p><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3m4-4L3 8l4 4"/></svg></span></button><div class="more" id="svc-storage"><div><div class="more-in noimg"><ul class="ticks"><li>בשעות השפל הסוללה נטענת מהרשת ומהמערכת</li><li>בשעות השיא החשמל מגיע מהסוללה</li><li>בהפסקת חשמל הסוללה ממשיכה לספק</li></ul><a class="more-go" href="service-storage.html">לכל הפרטים על השירות ←</a></div></div></div></li>
+      </ul>
+      <p class="rent rv">אין הון להקים? אפשר גם <a href="service-rent.html">להשכיר לנו את הגג</a>.</p>
+    </div>
+  </section>
+
+  <section id="projects" data-tone="light" style="padding-top:0">
+    <div class="in">
+      <div class="kicker mono">מהשטח</div>
+      <h2 class="display rv">כ-50 מגה וואט <b>על גגות</b> אמיתיים</h2>
+      <div class="proj-grid">
+        <a class="pc big rv" href="#contact">
+          <div class="ph"><img src="img/nir-etzion.jpg" srcset="img/nir-etzion-800.jpg 800w, img/nir-etzion.jpg 1600w" sizes="(max-width:860px) 100vw, 58vw" alt="מערכת סולארית על רפתות בקיבוץ ניר עציון" loading="lazy"></div>
+          <div class="meta"><h3>קיבוץ ניר עציון</h3><span class="tag mono">רפתות ולולים</span></div>
+          <p>מערכות על הרפתות והלולים של הקיבוץ, עם פתרונות הנדסיים מיוחדים להתקנה.</p>
+        </a>
+        <div class="side">
+          <a class="pc rv" href="#contact">
+            <div class="ph"><img src="img/har-bracha.jpg" srcset="img/har-bracha-800.jpg 800w, img/har-bracha.jpg 1600w" sizes="(max-width:860px) 100vw, 40vw" alt="מערכת סולארית על מבנה ציבור בהר ברכה" loading="lazy"></div>
+            <div class="meta"><h3>הר ברכה</h3><span class="tag mono">650 kW</span></div>
+            <p>מבני ציבור ביישוב, וליווי של היישוב כבר יותר מ-4 שנים.</p>
+          </a>
+          <a class="pc rv" href="#contact">
+            <div class="ph"><img src="img/leshem.jpg" srcset="img/leshem-800.jpg 800w, img/leshem.jpg 1600w" sizes="(max-width:860px) 100vw, 40vw" alt="מערכת סולארית על מבנה בלשם, מבט מלמעלה" loading="lazy"></div>
+            <div class="meta"><h3>לשם</h3><span class="tag mono">מבני ציבור</span></div>
+            <p>הקמת מערכות והזזת דודי שמש כדי לפנות מקום על הגג.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="places" data-tone="light" aria-labelledby="places-h">
+    <div class="in places-in">
+      <div class="places-txt">
+        <div class="kicker mono">עבדנו עם</div>
+        <h2 class="display rv" id="places-h">קיבוצים, יישובים <b>ומוסדות</b></h2>
+        <p class="lead rv">מקומות שהקמנו אצלם מערכות. כל שם מסומן במפה.</p>
+        <ol class="plist rv">
+          <li><button type="button" data-k="ne"><span class="mono">01</span>קיבוץ ניר עציון</button></li><li><button type="button" data-k="hb"><span class="mono">02</span>הר ברכה</button></li><li><button type="button" data-k="ls"><span class="mono">03</span>לשם</button></li><li><button type="button" data-k="ks"><span class="mono">04</span>ישיבת קרני שומרון</button></li><li><button type="button" data-k="it"><span class="mono">05</span>איתמר</button></li><li><button type="button" data-k="em"><span class="mono">06</span>אלון מורה</button></li><li><button type="button" data-k="ms"><span class="mono">07</span>משכיות</button></li><li><button type="button" data-k="me"><span class="mono">08</span>מעלה אפרים</button></li><li><button type="button" data-k="mg"><span class="mono">09</span>מגדלים</button></li><li><button type="button" data-k="nf"><span class="mono">10</span>נופים</button></li><li><span class="nodot"><span class="mono">11</span>מוסדות בני עקיבא</span></li>
+        </ol>
+      </div>
+      <figure class="map rv">
+        <svg viewBox="0 0 600 687.6" role="img" aria-label="מפה של מרכז וצפון הארץ עם היישובים שעבדנו בהם">
+          <defs><radialGradient id="fade" cx="50%" cy="50%" r="58%"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="edge"><rect width="100%" height="100%" fill="url(#fade)"/></mask><pattern id="sea" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8h8" stroke="currentColor" stroke-width=".6"/></pattern></defs>
+          <g mask="url(#edge)"><rect class="sea" width="600" height="687.6" fill="url(#sea)"/>
+          <path class="nb" d="M580.4,74.0L592.7,55.7L615.8,28.4L619.3,14.4L617.6,7.6L623.0,-8.6L630.9,-22.3L634.2,-23.1L640.6,-35.4L629.8,-53.3L627.2,-60.1L621.1,-112.1L622.6,-119.3L605.3,-126.6L605.3,-134.7L610.4,-142.7L615.4,-153.4L613.9,-169.2L603.5,-175.6L601.7,-201.1L588.8,-210.0L585.5,-214.3L601.0,-236.0L583.3,-248.0L593.4,-252.6L597.0,-256.5L604.6,-262.0L605.7,-269.2L607.1,-272.2L607.8,-281.2L610.4,-284.5L609.7,-287.4L620.8,-294.0L632.3,-300.8L640.8,-305.8L655.2,-317.8L662.5,-335.2L656.2,-346.3L661.5,-353.5L672.4,-357.0L683.2,-356.9L692.0,-360.9L701.5,-367.1L708.6,-375.4L710.1,-385.5L706.0,-391.6L698.3,-397.3L689.8,-401.5L683.2,-403.3L672.4,-409.3L662.2,-411.2L656.1,-414.9L657.9,-426.6L659.7,-428.4L665.7,-430.7L667.9,-432.8L669.2,-438.1L667.8,-448.0L668.5,-452.5L671.9,-457.4L680.4,-465.0L683.2,-471.3L689.5,-480.6L704.8,-493.5L711.0,-505.1L715.6,-511.0L723.0,-514.1L731.6,-516.3L739.6,-519.7L756.1,-529.7L759.2,-527.9L765.1,-520.7L768.8,-518.3L778.4,-518.6L785.9,-523.0L792.3,-528.1L799.3,-530.7L807.3,-529.2L831.0,-517.7L848.4,-513.6L857.3,-515.0L862.9,-522.3L862.0,-533.5L854.0,-538.3L835.9,-541.4L822.3,-551.8L819.4,-555.1L816.4,-560.3L815.6,-562.3L825.5,-582.0L831.8,-591.8L839.1,-600.6L857.5,-616.4L872.8,-635.6L882.5,-640.5L887.8,-640.0L897.8,-636.4L904.1,-636.7L911.6,-640.4L914.2,-645.5L915.1,-651.9L917.7,-659.6L926.8,-670.8L947.4,-688.2L958.1,-705.8L971.1,-719.9L970.9,-720.4L968.4,-725.7L957.2,-736.6L954.2,-744.5L952.0,-754.7L955.5,-761.8L960.0,-767.8L960.9,-774.9L958.5,-779.1L955.5,-779.8L952.1,-779.6L948.8,-781.0L943.9,-786.2L934.0,-800.0L931.7,-804.2L930.4,-808.6L930.8,-813.1L932.3,-815.9L934.0,-818.5L935.2,-822.2L936.8,-831.2L937.2,-837.2L934.7,-842.0L927.3,-847.2L923.9,-846.0L920.6,-848.2L913.9,-856.3L906.1,-859.7L899.9,-864.7L895.3,-871.8L892.4,-880.9L892.4,-881.0L886.0,-883.2L873.4,-884.2L859.9,-883.6L850.9,-880.9L849.7,-880.5L848.4,-880.4L847.1,-880.5L845.9,-880.9L844.5,-883.3L839.9,-891.8L847.7,-899.8L860.3,-906.5L869.3,-913.4L871.4,-922.0L870.9,-930.1L871.8,-936.6L878.6,-940.7L885.5,-938.8L890.4,-934.9L893.7,-937.5L895.5,-954.7L884.3,-951.2L872.9,-950.9L861.9,-954.6L852.6,-962.7L841.8,-982.0L834.9,-986.4L825.3,-979.9L823.8,-975.7L823.6,-965.0L821.9,-960.0L817.6,-955.6L813.0,-953.5L785.2,-952.0L782.4,-953.0L776.9,-956.9L774.6,-957.9L771.8,-957.2L766.2,-954.0L764.2,-953.4L744.1,-954.8L732.6,-955.6L720.4,-953.9L709.8,-954.2L699.8,-957.0L691.7,-963.4L688.4,-965.0L684.3,-966.1L678.4,-965.9L676.5,-976.0L668.0,-993.0L665.0,-1007.5L660.5,-1015.6L659.5,-1020.4L659.5,-1042.7L658.2,-1046.1L650.1,-1059.7L648.3,-1065.1L645.7,-1076.6L630.9,-1115.6L633.6,-1117.1L633.9,-1119.6L636.7,-1123.1L637.5,-1126.9L636.7,-1130.7L633.9,-1134.2L633.9,-1137.9L636.3,-1140.3L636.4,-1140.7L635.4,-1141.5L633.9,-1145.4L637.7,-1153.1L640.3,-1157.0L644.0,-1160.6L646.4,-1168.9L644.9,-1176.9L642.2,-1184.2L640.6,-1190.4L640.6,-1216.5L643.5,-1223.0L665.2,-1255.5L675.0,-1265.0L670.8,-1279.6L653.2,-1314.1L659.5,-1332.4L657.3,-1341.7L653.9,-1377.0L654.9,-1384.9L650.2,-1389.3L628.0,-1418.4L618.5,-1422.9L613.9,-1426.3L611.9,-1431.6L608.5,-1434.7L601.0,-1433.6L593.9,-1431.0L591.4,-1429.6L586.4,-1432.1L587.1,-1438.2L589.4,-1445.7L589.9,-1452.3L587.1,-1455.1L571.0,-1463.5L571.7,-1466.2L572.7,-1471.5L573.8,-1474.6L571.0,-1474.6L564.6,-1471.2L564.6,-1474.6L573.9,-1477.8L583.1,-1483.5L590.1,-1491.3L592.8,-1501.1L591.7,-1507.2L587.6,-1514.7L586.7,-1521.4L589.2,-1525.4L600.0,-1528.8L617.8,-1561.9L618.6,-1564.9L618.5,-1577.6L616.6,-1588.1L611.7,-1600.9L605.5,-1612.8L599.4,-1620.6L621.6,-1619.3L632.7,-1621.8L637.4,-1629.9L639.4,-1640.4L651.4,-1657.8L655.8,-1656.4L664.9,-1658.1L674.2,-1661.4L683.2,-1662.8L689.0,-1656.4L689.1,-1649.4L687.7,-1642.3L688.8,-1635.7L694.1,-1631.3L701.3,-1629.6L715.7,-1629.2L729.4,-1623.1L756.2,-1604.3L764.0,-1605.7L765.1,-1605.8L770.2,-1621.9L773.0,-1660.5L783.2,-1676.3L798.0,-1681.5L809.1,-1678.5L816.5,-1680.2L820.3,-1699.4L820.4,-1699.5L829.5,-1703.1L847.7,-1696.3L857.5,-1699.4L856.4,-1714.9L857.8,-1793.8L858.7,-1801.8L861.4,-1805.9L865.1,-1809.6L865.8,-1814.3L859.1,-1821.7L864.5,-1826.9L870.3,-1820.3L876.1,-1816.3L882.4,-1814.3L895.0,-1812.6L897.8,-1811.8L900.3,-1811.8L904.2,-1813.5L906.4,-1816.6L907.1,-1820.5L908.7,-1824.0L913.9,-1825.8L922.4,-1827.0L957.4,-1821.8L966.2,-1821.7L998.9,-1827.6L1001.6,-1832.2L1001.1,-1844.5L999.5,-1852.2L996.2,-1861.2L991.7,-1869.5L991.7,-1869.6L986.3,-1875.6L978.8,-1878.4L963.6,-1879.9L958.9,-1884.3L961.0,-1884.4L963.6,-1889.4L966.6,-1897.6L966.7,-1902.4L966.2,-1906.5L964.9,-1910.3L962.6,-1913.9L960.4,-1915.4L953.1,-1918.6L949.8,-1921.3L947.4,-1925.4L938.7,-1955.1L937.5,-1964.1L939.5,-1972.3L953.2,-1993.3L955.4,-2016.9L955.0,-2041.1L961.3,-2064.2L966.8,-2076.9L968.4,-2087.7L968.7,-2098.2L970.7,-2110.3L976.5,-2121.0L984.0,-2130.7L989.2,-2141.2L987.6,-2154.6L991.9,-2154.8L996.3,-2154.3L996.7,-2154.1L1081.7,-2126.1L1110.8,-2124.3L1119.7,-2122.3L1128.9,-2118.9L1137.6,-2114.1L1144.7,-2107.7L1158.7,-2095.3L1162.4,-2088.3L1162.8,-2076.9L1158.8,-2059.4L1160.5,-2053.2L1169.2,-2045.8L1178.3,-2041.0L1182.6,-2042.2L1186.2,-2047.3L1193.4,-2054.2L1202.0,-2057.9L1209.7,-2057.3L1217.3,-2055.2L1225.9,-2054.1L1255.2,-2061.3L1265.5,-2062.1L1340.5,-2048.9L1359.7,-2048.8L1427.7,-2090.4L1455.7,-2102.2L1532.2,-2117.7L1606.2,-2150.0L1619.1,-2153.3L1627.4,-2158.4L1672.1,-2185.4L1703.1,-2196.8L1718.9,-2198.4L1749.2,-2194.8L1836.9,-2169.7L1859.7,-2157.7L1908.6,-2108.7L1921.9,-2095.3L1950.0,-2081.4L1982.5,-2077.4L2057.5,-2080.8L2067.7,-2083.7L2091.8,-2085.3L2162.7,-2062.6L2187.5,-2063.6L2280.8,-2080.5L2430.1,-2107.7L2529.1,-2143.1L2575.0,-2169.2L2591.6,-2174.6L2608.9,-2177.7L2626.2,-2185.3L2659.1,-2206.3L2720.2,-2245.1L2729.5,-2250.6L2739.3,-2254.2L2749.4,-2256.1L2759.9,-2256.7L2781.1,-2262.5L2842.8,-2294.9L2865.7,-2303.2L2952.2,-2315.4L3062.3,-2294.4L3083.0,-2286.4L3092.9,-2283.9L3221.4,-2289.6L3413.7,-2332.6L3465.8,-2344.2L3486.0,-2355.7L3520.8,-2386.6L3543.9,-2415.6L3550.6,-2419.3L3559.0,-2425.7L3564.3,-2419.7L3564.8,-2413.4L3564.1,-2408.0L3564.5,-2405.7L3570.8,-2404.6L3584.9,-2398.2L3587.5,-2399.4L3590.4,-2402.4L3593.5,-2404.8L3596.3,-2404.0L3598.3,-2401.0L3600.7,-2395.7L3602.7,-2392.8L3618.4,-2380.8L3621.6,-2379.3L3624.6,-2372.3L3616.3,-2341.8L3621.6,-2334.9L3625.2,-2331.6L3626.1,-2323.9L3626.4,-2308.4L3629.4,-2302.0L3632.9,-2296.4L3635.5,-2290.3L3635.6,-2282.4L3635.4,-2282.2L3621.2,-2271.8L3591.6,-2245.2L3591.6,-2245.1L3591.5,-2245.1L3543.9,-2196.7L3451.6,-2103.0L3389.4,-2039.9L3377.2,-2030.0L3364.6,-2024.3L3221.4,-1995.3L3191.5,-1990.5L3177.9,-1984.5L3168.6,-1972.4L3168.6,-1972.3L3168.6,-1972.3L3168.6,-1972.2L3127.8,-1896.3L3124.1,-1881.7L3109.2,-1744.7L3109.2,-1735.6L3111.1,-1726.2L3122.9,-1699.6L3122.9,-1699.6L3122.9,-1699.5L3158.6,-1625.0L3163.6,-1607.5L3165.8,-1589.6L3167.8,-1514.5L3165.2,-1497.4L3157.9,-1480.9L3142.4,-1458.3L3120.6,-1426.7L3120.6,-1426.6L3120.5,-1426.6L3120.5,-1426.6L3116.3,-1410.2L3112.2,-1357.0L3092.9,-1289.6L3088.4,-1256.3L3088.8,-1243.7L3091.4,-1153.7L3095.3,-1058.3L3094.3,-1044.0L3090.3,-1030.6L3011.1,-881.0L3011.1,-880.9L2994.5,-845.1L2984.0,-830.5L2970.5,-821.9L2857.1,-792.1L2789.5,-752.0L2738.4,-721.7L2687.4,-691.5L2636.3,-661.3L2618.4,-650.7L2585.3,-631.1L2534.2,-600.8L2483.3,-570.6L2432.2,-540.4L2381.2,-510.2L2330.1,-480.0L2279.1,-449.7L2228.1,-419.5L2177.0,-389.3L2126.0,-359.1L2074.9,-328.8L2023.9,-298.6L1972.9,-268.3L1859.8,-198.8L1761.1,-137.1L1721.9,-112.6L1641.6,-62.4L1582.8,-24.7L1503.7,25.9L1424.6,76.5L1382.1,103.7L1345.5,127.1L1266.5,177.7L1215.4,210.3L1215.3,210.4L1144.7,256.5L1070.5,307.4L1064.6,309.4L1058.1,309.1L1028.6,301.4L1018.6,301.1L1010.6,305.8L993.9,293.1L930.8,285.4L913.9,283.3L906.4,278.7L880.4,276.0L871.3,273.2L864.5,269.4L824.0,230.9L794.2,210.3L779.2,195.2L774.2,192.5L771.8,193.2L766.5,198.0L764.2,199.1L761.5,198.6L756.7,196.7L753.8,196.4L736.7,198.7L730.1,198.5L724.6,198.3L722.9,197.9L722.8,195.6L720.2,189.2L699.4,157.6L695.1,148.5L694.7,138.2L696.1,128.9L694.0,122.7L683.2,121.9L676.5,123.1L671.7,121.5L667.6,117.6L663.5,112.4L665.2,112.7L666.6,110.4L667.3,106.9L666.6,103.3L664.8,102.3L658.8,102.4L656.5,101.6L648.6,93.6L644.2,91.0L594.6,79.5L590.3,74.1L590.4,73.9L588.4,72.4L586.0,72.0L583.3,72.6L580.4,74.0ZM513.1,108.1L513.4,108.3L524.3,109.6L526.3,108.6L531.7,105.8L547.0,92.1L572.4,76.1L580.4,74.1L580.4,74.0L583.3,72.6L586.0,72.0L588.4,72.4L590.4,73.9L590.3,74.1L594.6,79.5L644.2,91.0L648.6,93.6L656.5,101.6L658.8,102.4L664.8,102.3L666.6,103.3L667.3,106.9L666.6,110.4L665.2,112.7L663.5,112.4L667.6,117.6L671.7,121.5L676.5,123.1L683.2,121.9L694.0,122.7L696.1,128.9L694.7,138.2L695.1,148.5L699.4,157.6L720.2,189.2L722.8,195.6L722.9,197.9L724.6,198.3L730.1,198.5L736.7,198.7L753.8,196.4L756.7,196.7L761.5,198.6L764.2,199.1L766.5,198.0L771.8,193.2L774.2,192.5L779.2,195.2L794.2,210.3L824.0,230.9L864.5,269.4L871.3,273.2L880.4,276.0L906.4,278.7L913.9,283.3L930.8,285.4L993.9,293.1L1010.6,305.8L1018.6,301.1L1028.6,301.4L1058.1,309.1L1064.6,309.4L1070.5,307.4L1144.7,256.5L1215.3,210.4L1215.4,210.3L1266.5,177.7L1345.5,127.1L1382.1,103.7L1424.6,76.5L1503.7,25.9L1582.8,-24.7L1641.6,-62.4L1721.9,-112.6L1761.1,-137.1L1859.8,-198.8L1972.9,-268.3L1994.3,-190.5L2013.5,-120.5L2029.5,-62.4L2050.5,15.1L2072.3,95.2L2103.3,209.2L2067.7,220.4L2067.1,220.6L2066.9,221.0L2067.1,221.7L2067.7,222.6L2090.2,301.1L2093.6,309.2L2098.3,311.9L2185.7,287.7L2195.2,293.2L2202.1,310.0L2211.7,346.8L2199.9,364.1L2144.4,411.6L2144.5,415.8L2139.8,417.3L2130.8,424.1L2076.0,476.5L2060.0,483.3L2060.0,483.3L2060.0,483.3L2007.6,498.6L1903.8,528.9L1800.1,559.2L1696.3,589.4L1609.2,614.8L1592.5,619.7L1505.3,646.1L1478.2,654.3L1363.8,688.9L1249.5,723.4L1152.9,752.7L1135.2,758.0L1195.2,824.0L1255.3,890.0L1256.2,891.0L1315.3,956.0L1375.4,1022.0L1376.8,1023.7L1378.3,1025.5L1379.7,1027.2L1381.2,1029.0L1431.8,1089.7L1482.5,1150.4L1533.2,1211.0L1583.8,1271.7L1606.6,1299.1L1606.8,1299.5L1606.6,1299.7L1606.2,1299.9L1603.1,1301.8L1569.3,1321.2L1513.5,1353.2L1463.4,1382.0L1452.7,1391.1L1446.7,1401.0L1433.2,1434.9L1416.6,1476.2L1401.3,1514.2L1380.8,1565.6L1370.9,1574.7L1316.5,1586.3L1254.7,1599.5L1188.8,1613.6L1122.4,1627.8L1081.4,1636.5L1041.3,1645.1L1028.7,1651.6L1017.6,1663.8L992.1,1708.5L970.9,1745.5L942.1,1795.8L912.5,1847.5L876.9,1877.9L823.2,1923.8L774.5,1965.5L724.4,2008.3L712.5,2013.3L699.9,2013.8L651.9,2005.2L598.7,1995.7L572.4,1991.0L517.9,1981.2L449.4,1969.0L385.2,1957.5L313.4,1944.6L258.6,1934.8L207.4,1925.5L213.4,1921.1L216.5,1871.4L219.7,1857.1L229.8,1834.8L229.3,1826.1L219.7,1816.1L213.4,1816.1L213.0,1814.3L213.0,1812.9L212.4,1812.1L210.3,1812.4L212.2,1797.5L215.5,1785.6L221.7,1775.3L226.1,1761.6L228.5,1731.0L231.9,1717.4L253.4,1657.8L255.3,1646.7L255.7,1613.5L259.1,1595.0L260.9,1590.3L263.2,1586.0L265.0,1581.2L265.2,1574.6L270.6,1553.1L290.3,1522.7L297.8,1504.4L297.8,1487.2L288.4,1453.8L288.6,1438.2L291.9,1428.8L296.2,1400.4L299.0,1393.5L302.1,1387.9L304.6,1382.1L305.6,1374.5L304.3,1366.7L297.7,1355.7L295.4,1350.0L295.4,1336.9L303.4,1314.7L305.6,1301.7L325.5,1234.9L352.5,1178.9L352.6,1178.8L356.1,1165.8L358.2,1152.0L359.8,1145.9L362.8,1139.3L366.4,1135.0L374.2,1127.9L376.9,1122.7L378.5,1110.6L378.2,1098.4L379.5,1086.0L385.4,1073.7L391.0,1068.2L403.4,1055.9L408.6,1046.0L408.5,1028.9L411.5,1012.9L433.1,969.4L435.3,953.8L432.1,938.9L425.2,925.3L420.3,914.3L415.9,900.3L413.4,885.3L419.2,872.1L425.7,860.6L426.4,848.8L423.0,844.9L431.6,829.2L439.8,807.2L441.6,794.8L441.8,789.4L442.4,757.7L442.2,757.5L442.5,757.7L442.7,757.5L442.6,757.0L442.5,756.2L445.0,715.7L452.4,676.1L462.7,652.0L474.3,624.8L489.0,608.3L479.2,578.9L479.2,574.8L484.2,568.0L472.9,524.3L474.2,519.9L477.1,518.3L480.3,517.3L482.4,514.8L482.7,510.5L480.0,504.5L479.2,499.9L478.9,492.5L477.9,486.7L472.9,473.9L472.1,448.7L474.6,439.3L482.4,432.9L477.5,426.1L477.8,419.8L485.5,406.5L483.1,403.0L483.1,400.0L485.2,397.5L489.0,395.6L489.0,391.5L487.0,385.1L489.0,376.4L495.0,350.6L489.0,350.6L489.7,347.5L491.0,345.5L492.7,344.1L495.0,342.8L491.3,336.4L489.6,326.0L489.8,315.6L491.8,309.2L487.6,301.1L488.0,284.8L485.5,279.4L485.5,275.7L489.0,275.7L489.0,279.4L491.8,279.4L491.1,274.5L489.7,270.3L487.8,266.9L485.5,264.5L484.4,262.7L482.4,256.7L486.9,255.9L488.8,254.3L488.4,252.1L485.5,249.3L485.5,245.9L489.0,245.9L488.2,243.3L487.5,243.0L486.5,243.1L485.5,242.2L491.8,238.1L489.0,234.4L492.1,233.0L495.0,231.0L495.0,226.9L493.0,226.5L491.7,225.8L490.7,224.7L489.0,223.5L489.8,219.9L491.5,216.2L494.3,213.3L498.5,212.0L498.5,208.6L494.1,204.1L493.2,201.8L489.9,196.9L488.0,196.8L485.5,197.1L485.5,193.4L491.8,193.4L490.5,189.9L489.0,178.5L491.8,182.2L493.9,176.4L495.0,174.4L495.6,176.4L495.9,177.7L496.5,177.4L498.5,174.4L495.9,167.7L494.4,153.6L491.8,148.7L491.8,144.6L495.0,144.6L495.0,141.2L491.1,138.9L489.2,135.0L489.5,130.5L490.5,128.7L493.8,127.3L497.9,123.6L504.8,114.4L513.3,108.3L513.1,108.1Z"/>
+          <path class="land" d="M-116.1,910.6L-108.7,903.6L-85.0,885.8L-68.8,868.1L-67.5,858.8L-71.3,840.0L-71.2,830.8L-61.2,811.6L-9.0,761.0L-2.1,756.2L-2.0,756.2L13.0,742.1L25.9,731.4L9.3,721.3L-8.7,707.7L-4.8,698.3L6.4,683.7L47.4,612.4L50.6,608.2L76.6,549.1L89.2,520.4L97.8,506.7L112.3,458.5L112.6,455.9L112.0,449.9L112.3,447.3L118.6,443.9L155.8,327.1L172.3,245.4L186.5,174.3L189.2,169.0L191.9,144.7L194.3,137.4L193.4,129.4L204.0,84.9L206.5,35.9L210.3,24.9L217.1,21.1L223.0,22.5L232.4,28.6L239.4,30.0L243.5,29.1L259.7,11.8L261.7,7.2L265.6,-7.1L267.5,-14.1L266.7,-20.7L261.0,-23.5L263.8,-31.6L267.0,-64.9L273.2,-82.5L275.2,-93.0L273.3,-102.4L275.3,-104.4L277.8,-107.8L279.9,-109.6L276.7,-113.3L278.9,-113.8L279.3,-114.1L316.3,-111.3L318.3,-112.2L323.4,-116.1L326.4,-117.2L329.2,-117.0L335.7,-115.3L339.0,-115.1L356.1,-120.7L361.7,-120.7L364.1,-119.6L366.7,-118.4L371.9,-114.3L376.5,-108.7L379.7,-102.2L384.0,-96.7L390.1,-95.8L416.1,-102.6L438.2,-112.0L452.4,-113.2L454.7,-121.5L463.2,-136.8L467.2,-145.9L469.7,-159.8L470.8,-186.7L474.4,-198.8L478.6,-206.2L481.3,-213.7L484.4,-218.8L489.8,-219.5L492.4,-216.2L500.8,-203.1L506.7,-198.8L506.7,-198.9L506.8,-198.8L509.5,-196.5L509.5,-196.6L509.8,-198.8L509.8,-198.8L516.0,-205.3L517.0,-212.6L522.0,-215.3L531.8,-216.5L535.6,-223.3L553.2,-241.6L561.3,-243.8L567.4,-244.4L574.0,-246.2L580.4,-249.0L585.9,-252.5L593.4,-260.8L602.6,-279.1L609.7,-287.4L610.4,-284.5L607.8,-281.2L607.1,-272.2L605.7,-269.2L604.6,-262.0L597.0,-256.5L593.4,-252.6L583.3,-248.0L601.0,-236.0L585.5,-214.3L588.8,-210.0L601.7,-201.1L603.5,-175.6L613.9,-169.2L615.4,-153.4L610.4,-142.7L605.3,-134.7L605.3,-126.6L622.6,-119.3L621.1,-112.1L627.2,-60.1L629.8,-53.3L640.6,-35.4L634.2,-23.1L630.9,-22.3L623.0,-8.6L617.6,7.6L619.3,14.4L615.8,28.4L592.7,55.7L580.4,74.0L580.4,74.1L572.4,76.1L547.0,92.1L531.7,105.8L526.3,108.6L524.3,109.6L513.4,108.3L513.1,108.1L513.3,108.3L504.8,114.4L497.9,123.6L493.8,127.3L490.5,128.7L489.5,130.5L489.2,135.0L491.1,138.9L495.0,141.2L495.0,144.6L491.8,144.6L491.8,148.7L494.4,153.6L495.9,167.7L498.5,174.4L496.5,177.4L495.9,177.7L495.6,176.4L495.0,174.4L493.9,176.4L491.8,182.2L489.0,178.5L490.5,189.9L491.8,193.4L485.5,193.4L485.5,197.1L488.0,196.8L489.9,196.9L493.2,201.8L494.1,204.1L498.5,208.6L498.5,212.0L494.3,213.3L491.5,216.2L489.8,219.9L489.0,223.5L490.7,224.7L491.7,225.8L493.0,226.5L495.0,226.9L495.0,231.0L492.1,233.0L489.0,234.4L491.8,238.1L485.5,242.2L486.5,243.1L487.5,243.0L488.2,243.3L489.0,245.9L485.5,245.9L485.5,249.3L488.4,252.1L488.8,254.3L486.9,255.9L482.4,256.7L484.4,262.7L485.5,264.5L487.8,266.9L489.7,270.3L452.4,260.6L441.5,257.8L430.5,257.4L418.6,253.9L416.0,240.1L416.2,223.2L412.1,210.4L398.4,201.9L384.6,200.2L355.6,201.7L347.2,198.7L334.0,187.8L327.9,184.5L327.1,184.1L318.8,184.6L312.4,189.5L300.8,203.1L286.5,212.1L272.6,218.7L260.5,227.5L251.4,243.3L245.9,271.7L244.1,281.0L240.7,292.2L239.0,293.5L232.9,295.8L231.1,297.0L229.2,303.9L227.6,321.1L226.1,328.3L231.9,330.1L235.1,334.2L235.9,339.9L234.3,346.9L230.9,353.6L213.0,370.2L211.5,378.5L213.5,385.6L220.2,398.4L224.7,412.6L223.5,431.4L234.1,468.9L229.3,474.2L230.2,483.6L229.8,491.8L224.6,498.1L231.3,507.7L234.3,510.3L232.5,513.4L233.3,516.4L238.3,520.3L244.6,521.5L248.8,530.1L246.6,556.0L244.7,558.3L233.8,558.8L230.1,560.0L226.0,564.5L221.0,569.0L220.4,571.2L221.7,572.3L231.5,573.8L236.7,573.4L243.5,571.5L251.8,563.0L256.6,560.3L260.5,559.6L266.0,559.8L271.4,563.1L275.8,572.3L282.7,576.3L286.8,575.8L294.0,581.6L311.0,585.3L316.7,584.6L316.5,581.7L314.9,578.5L315.5,575.7L318.4,574.8L321.5,575.0L329.2,579.1L330.4,578.4L330.5,576.4L330.5,568.0L329.1,560.3L327.4,554.8L325.3,550.6L325.5,547.2L328.6,544.9L333.2,546.2L335.3,552.7L334.9,558.2L335.8,561.9L338.5,566.1L343.7,564.8L346.1,565.2L347.9,566.8L349.5,568.3L346.9,572.3L347.8,573.4L350.9,573.7L353.0,575.1L351.1,579.1L348.9,582.7L350.2,589.0L350.7,593.4L352.1,595.0L349.9,598.3L347.4,606.0L347.6,609.8L350.6,612.9L352.1,617.4L349.9,620.8L347.3,623.2L345.8,631.1L343.5,633.4L342.7,638.0L340.6,638.9L337.6,637.1L336.0,634.4L334.2,633.5L332.0,635.7L325.5,631.3L313.6,633.0L307.7,626.5L302.0,625.7L299.5,623.6L288.8,625.9L283.5,634.3L273.9,642.6L258.1,656.6L218.6,682.0L210.1,692.1L209.2,694.0L201.8,708.4L199.8,723.1L199.6,738.4L197.0,756.2L176.2,791.4L169.5,809.6L174.8,828.0L185.1,835.8L197.3,837.7L210.0,835.7L221.7,831.6L249.3,827.8L306.9,828.3L333.8,818.0L384.2,775.6L410.8,760.2L442.2,757.5L442.4,757.7L441.8,789.4L441.6,794.8L439.8,807.2L431.6,829.2L423.0,844.9L426.4,848.8L425.7,860.6L419.2,872.1L413.4,885.3L415.9,900.3L420.3,914.3L425.2,925.3L432.1,938.9L435.3,953.8L433.1,969.4L411.5,1012.9L408.5,1028.9L408.6,1046.0L403.4,1055.9L391.0,1068.2L385.4,1073.7L379.5,1086.0L378.2,1098.4L378.5,1110.6L376.9,1122.7L374.2,1127.9L366.4,1135.0L362.8,1139.3L359.8,1145.9L358.2,1152.0L356.1,1165.8L352.6,1178.8L352.5,1178.9L325.5,1234.9L305.6,1301.7L303.4,1314.7L295.4,1336.9L295.4,1350.0L297.7,1355.7L304.3,1366.7L305.6,1374.5L304.6,1382.1L302.1,1387.9L299.0,1393.5L296.2,1400.4L291.9,1428.8L288.6,1438.2L288.4,1453.8L297.8,1487.2L297.8,1504.4L290.3,1522.7L270.6,1553.1L265.2,1574.6L265.0,1581.2L263.2,1586.0L260.9,1590.3L259.1,1595.0L255.7,1613.5L255.3,1646.7L253.4,1657.8L231.9,1717.4L228.5,1731.0L226.1,1761.6L221.7,1775.3L215.5,1785.6L212.2,1797.5L210.3,1812.4L208.3,1819.7L205.4,1824.5L197.4,1834.7L193.7,1840.5L191.9,1844.4L191.1,1847.9L189.6,1850.1L186.0,1850.2L181.7,1849.7L178.5,1850.0L174.5,1842.2L164.0,1819.6L160.7,1806.6L161.6,1768.8L149.7,1712.7L131.6,1661.4L111.4,1604.3L108.5,1574.7L108.7,1571.3L108.4,1568.0L107.6,1564.8L106.3,1561.8L88.5,1509.2L61.2,1428.7L45.9,1383.7L40.8,1375.9L15.6,1353.3L12.4,1348.2L11.4,1341.9L12.2,1332.3L16.6,1316.0L16.7,1308.6L12.1,1301.8L4.8,1291.6L2.0,1282.3L1.0,1259.7L-9.0,1216.3L-37.5,1139.9L-61.0,1076.5L-78.7,1029.0L-93.2,983.0L-111.4,925.5L-116.1,910.6ZM-8.7,707.7L9.3,721.3L25.9,731.4L13.0,742.1L-2.0,756.2L-2.1,756.2L-9.0,761.0L-61.2,811.6L-71.2,830.8L-71.3,840.0L-67.5,858.8L-68.8,868.1L-85.0,885.8L-108.7,903.6L-116.1,910.6L-124.4,884.5L-127.1,875.5L-138.3,854.5L-128.0,847.7L-121.5,839.1L-100.9,820.4L-91.6,803.5L-70.0,787.1L-60.8,770.5L-26.1,734.2L-9.8,710.4L-8.7,707.7ZM224.6,498.1L229.8,491.8L230.2,483.6L229.3,474.2L234.1,468.9L223.5,431.4L224.7,412.6L220.2,398.4L213.5,385.6L211.5,378.5L213.0,370.2L230.9,353.6L234.3,346.9L235.9,339.9L235.1,334.2L231.9,330.1L226.1,328.3L227.6,321.1L229.2,303.9L231.1,297.0L232.9,295.8L239.0,293.5L240.7,292.2L244.1,281.0L245.9,271.7L251.4,243.3L260.5,227.5L272.6,218.7L286.5,212.1L300.8,203.1L312.4,189.5L318.8,184.6L327.1,184.1L327.9,184.5L334.0,187.8L347.2,198.7L355.6,201.7L384.6,200.2L398.4,201.9L412.1,210.4L416.2,223.2L416.0,240.1L418.6,253.9L430.5,257.4L441.5,257.8L452.4,260.6L489.7,270.3L491.1,274.5L491.8,279.4L489.0,279.4L489.0,275.7L485.5,275.7L485.5,279.4L488.0,284.8L487.6,301.1L491.8,309.2L489.8,315.6L489.6,326.0L491.3,336.4L495.0,342.8L492.7,344.1L491.0,345.5L489.7,347.5L489.0,350.6L495.0,350.6L489.0,376.4L487.0,385.1L489.0,391.5L489.0,395.6L485.2,397.5L483.1,400.0L483.1,403.0L485.5,406.5L477.8,419.8L477.5,426.1L482.4,432.9L474.6,439.3L472.1,448.7L472.9,473.9L477.9,486.7L478.9,492.5L479.2,499.9L480.0,504.5L482.7,510.5L482.4,514.8L480.3,517.3L477.1,518.3L474.2,519.9L472.9,524.3L484.2,568.0L479.2,574.8L479.2,578.9L489.0,608.3L474.3,624.8L462.7,652.0L452.4,676.1L445.0,715.7L442.5,756.2L442.6,757.0L442.7,757.5L442.5,757.7L442.2,757.5L410.8,760.2L384.2,775.6L333.8,818.0L306.9,828.3L249.3,827.8L221.7,831.6L210.0,835.7L197.3,837.7L185.1,835.8L174.8,828.0L169.5,809.6L176.2,791.4L197.0,756.2L199.6,738.4L199.8,723.1L201.8,708.4L209.2,694.0L210.1,692.1L218.6,682.0L258.1,656.6L273.9,642.6L283.5,634.3L288.8,625.9L299.5,623.6L302.0,625.7L307.7,626.5L313.6,633.0L325.5,631.3L332.0,635.7L334.2,633.5L336.0,634.4L337.6,637.1L340.6,638.9L342.7,638.0L343.5,633.4L345.8,631.1L347.3,623.2L349.9,620.8L352.1,617.4L350.6,612.9L347.6,609.8L347.4,606.0L349.9,598.3L352.1,595.0L350.7,593.4L350.2,589.0L348.9,582.7L351.1,579.1L353.0,575.1L350.9,573.7L347.8,573.4L346.9,572.3L349.5,568.3L347.9,566.8L346.1,565.2L343.7,564.8L338.5,566.1L335.8,561.9L334.9,558.2L335.3,552.7L333.2,546.2L328.6,544.9L325.5,547.2L325.3,550.6L327.4,554.8L329.1,560.3L330.5,568.0L330.5,576.4L330.4,578.4L329.2,579.1L321.5,575.0L318.4,574.8L315.5,575.7L314.9,578.5L316.5,581.7L316.7,584.6L311.0,585.3L294.0,581.6L286.8,575.8L282.7,576.3L275.8,572.3L271.4,563.1L266.0,559.8L260.5,559.6L256.6,560.3L251.8,563.0L243.5,571.5L236.7,573.4L231.5,573.8L221.7,572.3L220.4,571.2L221.0,569.0L226.0,564.5L230.1,560.0L233.8,558.8L244.7,558.3L246.6,556.0L248.8,530.1L244.6,521.5L238.3,520.3L233.3,516.4L232.5,513.4L234.3,510.3L231.3,507.7L224.6,498.1Z"/>
+          </g><text class="sea-l" x="70" y="300">הים התיכון</text>
+          <g class="city" transform="translate(226.0 46.9)"><circle r="2.6"/><text x="-8" y="4">חיפה</text></g><g class="city" transform="translate(130.1 433.7)"><circle r="2.6"/><text x="-8" y="4">תל אביב</text></g><g class="city" transform="translate(329.4 606.7)"><circle r="2.6"/><text x="-8" y="4">ירושלים</text></g>
+          <g class="pt" data-k="ne" style="--i:1" transform="translate(227.8 99.4)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">קיבוץ ניר עציון</text></g><g class="pt" data-k="hb" style="--i:2" transform="translate(353.2 375.0)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">הר ברכה</text></g><g class="pt" data-k="ls" style="--i:3" transform="translate(254.4 442.2)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">לשם</text></g><g class="pt" data-k="ks" style="--i:4" transform="translate(275.9 386.5)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">ישיבת קרני שומרון</text></g><g class="pt" data-k="it" style="--i:5" transform="translate(372.7 385.2)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">איתמר</text></g><g class="pt" data-k="em" style="--i:6" transform="translate(383.7 352.6)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">אלון מורה</text></g><g class="pt" data-k="ms" style="--i:7" transform="translate(462.6 307.0)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">משכיות</text></g><g class="pt" data-k="me" style="--i:8" transform="translate(417.0 441.8)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">מעלה אפרים</text></g><g class="pt" data-k="mg" style="--i:9" transform="translate(388.7 431.0)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">מגדלים</text></g><g class="pt" data-k="nf" style="--i:10" transform="translate(277.7 396.4)"><circle class="halo" r="14"/><circle class="dot" r="5.5"/><text class="lbl" y="-16">נופים</text></g>
+        </svg>
+        <figcaption class="mono">המפה להמחשה. המיקומים לפי מרכז כל יישוב</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" data-tone="light">
+    <div class="in about">
+      <div>
+        <div class="kicker mono">מי אנחנו</div>
+        <h2 class="display rv">חברה קטנה מספיק <b>כדי לענות</b> בטלפון</h2>
+        <p class="lead rv" style="margin-top:28px">די.גי.אס סולאר הוקמה על ידי אנשים שעובדים בתחום 12 שנה. אנחנו לא החברה הכי גדולה בארץ, ובגלל זה כל לקוח מקבל יחס אישי, תשובות ישירות ומישהו שמכיר את הפרויקט שלו.</p>
+        <ul class="facts rv">
+          <li><b>מימון</b><span>תכנון כלכלי וגיוס כספים</span></li>
+          <li><b>תכנון</b><span>הנדסה וחשמל</span></li>
+          <li><b>רישוי</b><span>חברת החשמל והרשויות</span></li>
+          <li><b>ביצוע</b><span>צוותים מנוסים בשטח</span></li>
+        </ul>
+      </div>
+      <figure class="rv">
+        <div class="ph"><img src="img/install.jpg" srcset="img/install-800.jpg 800w, img/install.jpg 1600w" sizes="(max-width:860px) 100vw, 45vw" alt="התקנה של מערכת סולארית על מבנה חקלאי" loading="lazy"></div>
+        <figcaption class="cap-img mono"><span>התקנה על מבנה חקלאי</span><span>מתוך המצגת של DGS</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="end" id="contact" data-tone="dark">
+    <div class="in">
+      <h2 class="display rv">רוצים לבדוק אם <b>הגג מתאים?</b></h2>
+      <p class="lead rv">כמה מילים ותמונה של הגג בוואטסאפ, ונחזור עם תשובה. בלי התחייבות.</p>
+      <div class="ctas rv">
+        <a class="btn sun" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg>שליחת וואטסאפ</a>
+        <a class="btn ghost" href="#contact">התקשרות</a>
+      </div>
+      <div class="foot mono"><span>די.גי.אס סולאר בע"מ</span><span>טלפון, וואטסאפ ומייל יתווספו אחרי אישור החברה</span></div>
+    </div>
+  </section>
+</main>
+
+<script src="vendor/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var journey = document.querySelector('.journey');
+  if (reduce) journey.classList.add('still');
+
+  /* smooth scroll with momentum, desktop only */
+  var lenis = null;
+  if (!reduce && fine && window.Lenis){
+    lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    document.querySelectorAll('a[href^="#"]:not([href="#journey-steps"])').forEach(function(a){
+      a.addEventListener('click', function(e){ var t = document.querySelector(a.getAttribute('href')); if (t){ e.preventDefault(); lenis.scrollTo(t, { duration: 1.4 }); if (t.hasAttribute('tabindex')) t.focus({ preventScroll: true }); } });
+    });
+  }
+
+  /* preloader: a sun fills while the scene gets ready; once per visit */
+  var pre = document.querySelector('.pre'), seen = sessionStorage.getItem('dgs-pre');
+  if (!pre || reduce || seen){ if (pre) pre.remove(); }
+  else {
+    var cnt = pre.querySelector('.pre-count'), t0 = performance.now(), ready = false, done = false;
+    window.addEventListener('dgs:scene-ready', function(){ ready = true; });
+    setTimeout(function(){ ready = true; }, 2600);
+    (function tick(now){
+      var k = Math.min(1, (now - t0) / 1100); k = 1 - Math.pow(1 - k, 3);
+      if (!ready) k = Math.min(k, .86);
+      pre.style.setProperty('--k', k.toFixed(3)); cnt.textContent = String(Math.round(k * 100)).padStart(3, '0');
+      if (k >= 1 && !done){ done = true; sessionStorage.setItem('dgs-pre', '1'); setTimeout(function(){ pre.classList.add('out'); setTimeout(function(){ pre.remove(); }, 950); }, 180); return; }
+      requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  /* header: material appears once content runs under it; its tone follows the section beneath */
+  var top = document.querySelector('.top'), tones = [].slice.call(document.querySelectorAll('[data-tone]'));
+  function tone(){
+    top.classList.toggle('scrolled', scrollY > 8);
+    var y = 36, t = 'dark';
+    for (var i = 0; i < tones.length; i++){ var r = tones[i].getBoundingClientRect(); if (r.top <= y && r.bottom > y){ t = tones[i].dataset.tone; break; } }
+    document.body.classList.toggle('tone-light', t === 'light');
+  }
+  addEventListener('scroll', tone, { passive: true }); tone();
+
+  /* scene → captions */
+  var hero = journey.querySelector('.hero-t'), caps = [].slice.call(journey.querySelectorAll('.cap')), cue = journey.querySelector('.cue');
+  var count = journey.querySelector('.count'), cn = count.querySelector('.cn'), lastN = -1;
+  var sm = function(e0, e1, x){ var t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  function vis(el, p){ var a = +el.dataset.a, b = +el.dataset.b, f = .028; return a <= 0 ? 1 - sm(b - f * 2, b, p) : sm(a, a + f, p) * (1 - sm(b - f, b, p)); }
+  window.addEventListener('dgs:progress', function(e){
+    if (journey.classList.contains('still')) return;
+    var p = e.detail.p, day = e.detail.day, n = 0;
+    var hv = vis(hero, p); hero.style.opacity = hv; hero.style.transform = 'translateY(' + (-(1 - hv) * 30) + 'px)';
+    hero.style.visibility = hv < .01 ? 'hidden' : 'visible';
+    caps.forEach(function(c, i){ var v = vis(c, p); c.style.opacity = v; c.style.transform = 'translateY(' + ((1 - v) * 14) + 'px)'; if (v > .5) n = i + 1; });
+    count.classList.toggle('on', n > 0);
+    if (n && n !== lastN){ lastN = n; cn.textContent = '0' + n; }
+    var isDay = day > .55; journey.classList.toggle('is-day', isDay); journey.dataset.tone = isDay ? 'light' : 'dark'; tone();
+    document.querySelector('meta[name=theme-color]').content = isDay ? '#f4efe6' : '#0a0f15';
+  });
+  window.addEventListener('dgs:scene-ready', function(){
+    if (journey.classList.contains('no-3d')) { hero.style.opacity = 1; }
+  });
+
+  /* the animation plays by itself; the visitor can pause it, watch it again, or just scroll on */
+  var live = function(){ return journey.classList.contains('has-3d') && !journey.classList.contains('still'); };
+  var tg = journey.querySelector('[data-c=toggle]');
+  journey.querySelectorAll('.ctl button').forEach(function(b){
+    b.addEventListener('click', function(){ window.dispatchEvent(new CustomEvent('dgs:control', { detail: b.dataset.c })); });
+  });
+  window.addEventListener('dgs:state', function(e){
+    var paused = !e.detail.playing;
+    tg.setAttribute('aria-pressed', String(paused));
+    tg.querySelector('span').textContent = paused ? 'המשך' : 'השהיה';
+    tg.querySelector('.i-pause').style.display = paused ? 'none' : '';
+    tg.querySelector('.i-play').style.display = paused ? '' : 'none';
+  });
+  /* "how it works": inside the opening screen it starts the six steps now */
+  document.querySelectorAll('a[href="#journey-steps"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if (!live()) return;
+      e.preventDefault();
+      if (scrollY > 4){ if (lenis) lenis.scrollTo(0, { duration: 1 }); else scrollTo({ top: 0, behavior: 'smooth' }); }
+      window.dispatchEvent(new CustomEvent('dgs:control', { detail: 'steps' }));
+    });
+  });
+
+  /* reveals */
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* numbers roll like a counter, digit by digit */
+  document.querySelectorAll('.reel').forEach(function(r){
+    var s = r.dataset.to; r.setAttribute('aria-label', (r.dataset.pre || '') + s);
+    if (r.dataset.pre){ var pr = document.createElement('span'); pr.setAttribute('aria-hidden','true'); pr.textContent = r.dataset.pre; r.appendChild(pr); }
+    s.split('').forEach(function(ch, i){
+      var d = document.createElement('span'); d.className = 'd'; d.setAttribute('aria-hidden', 'true');
+      var col = document.createElement('span'); col.style.setProperty('--dl', (i * .12) + 's');
+      for (var k = 0; k <= 9; k++){ var it = document.createElement('i'); it.textContent = k; col.appendChild(it); }
+      col.dataset.v = ch; d.appendChild(col); r.appendChild(d);
+      if (reduce) col.style.transform = 'translateY(' + (-ch * 10) + '%)';
+    });
+  });
+  var nio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; nio.unobserve(e.target);
+    setTimeout(function(){ e.target.querySelectorAll('.d > span').forEach(function(c){ c.style.transform = 'translateY(' + (-c.dataset.v * 10) + '%)'; }); }, 200); }); }, { threshold: 0 });
+  document.querySelectorAll('.reel').forEach(function(r){ nio.observe(r); });
+
+  /* phone menu */
+  var mb = document.querySelector('.menu-b'), sheet = document.getElementById('sheet');
+  function menu(open){
+    document.documentElement.classList.toggle('menu-open', open);
+    mb.setAttribute('aria-expanded', open); mb.setAttribute('aria-label', open ? 'סגירת התפריט' : 'פתיחת התפריט');
+    if (open){ sheet.removeAttribute('inert'); if (lenis) lenis.stop(); document.body.style.overflow = 'hidden'; setTimeout(function(){ var f = sheet.querySelector('a'); if (f) f.focus({ preventScroll: true }); }, 60); }
+    else { sheet.setAttribute('inert', ''); if (lenis) lenis.start(); document.body.style.overflow = ''; }
+  }
+  mb.addEventListener('click', function(){ menu(!document.documentElement.classList.contains('menu-open')); });
+  sheet.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ menu(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.documentElement.classList.contains('menu-open')){ menu(false); mb.focus(); } });
+
+  /* places map: a name and its dot light up together (hover, focus or tap) */
+  var map = document.querySelector('.map svg');
+  if (map){
+    var btns = [].slice.call(document.querySelectorAll('.plist button')), pts = {};
+    map.querySelectorAll('.pt').forEach(function(g){ pts[g.dataset.k] = g; });
+    var cur = null;
+    function mark(k){
+      if (cur === k) return; cur = k;
+      btns.forEach(function(b){ b.classList.toggle('on', b.dataset.k === k); });
+      Object.keys(pts).forEach(function(key){ pts[key].classList.toggle('on', key === k); });
+      if (k && pts[k]) map.appendChild(pts[k]); // draw the active one on top
+    }
+    btns.forEach(function(b){
+      b.addEventListener('pointerenter', function(){ mark(b.dataset.k); });
+      b.addEventListener('focus', function(){ mark(b.dataset.k); });
+      b.addEventListener('click', function(){ mark(b.dataset.k); });
+    });
+    Object.keys(pts).forEach(function(k){ pts[k].addEventListener('pointerenter', function(){ mark(k); }); pts[k].addEventListener('click', function(){ mark(k); }); });
+    document.querySelector('.places').addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') mark(null); });
+  }
+
+  /* images: a soft shimmer until each one has loaded */
+  document.querySelectorAll('.ph img').forEach(function(img){
+    var ok = function(){ img.parentNode.classList.add('ok'); };
+    if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok);
+  });
+})();
+</script>
+<script>
+/* the opening film. Steps 1-2 (survey, paperwork + the approval card) play over the night frame,
+   then the film runs: rails, panels, sunrise, morning. Clock is in seconds; the film is the master once it plays. */
+(function(){
+  var journey = document.querySelector('.journey'), v = document.getElementById('film'), card = journey.querySelector('.iec');
+  var rows = card ? [].slice.call(card.querySelectorAll('li')) : [];
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 760px)').matches;
+  var V0 = 1.667, PLAYAT = 6.5, END = 18.3, DAY = 7.33, DUSK = 11.07;          // film seconds / clock seconds
+  var t = 0, playing = true, last = 0, raf = 0, visible = true, ready = false;
+  function fail(){ journey.classList.add('no-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); }
+  v.addEventListener('error', fail, true);
+  v.src = phone ? 'video/hero-1280-v3.mp4' : 'video/hero-1920-v3.mp4';
+  if (reduce){ v.poster = 'video/last-v3.jpg'; v.removeAttribute('src'); v.load(); journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); return; }
+  v.addEventListener('loadeddata', function(){ if (ready) return; ready = true; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); kick(); }, { once: true });
+  v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+  var warm = v.play(); if (warm && warm.then) warm.then(function(){ if (t < PLAYAT){ v.pause(); v.currentTime = 0; } }).catch(function(){});   // iOS only buffers after play()
+  setTimeout(function(){ if (ready) return; ready = true; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); kick(); }, 6000);   // slow network: run on the poster, the film joins when it can
+
+  function cardAt(x){
+    if (!card) return;
+    card.classList.toggle('on', x >= 3.9 && x < 6.4);
+    card.classList.toggle('out', x >= 6.4);
+    rows.forEach(function(r, i){ r.classList.toggle('ok', x >= 4.3 + i * .4); });
+    card.classList.toggle('stamped', x >= 5.4);
+  }
+  var armed = false;
+  function tryPlay(){ v.play().catch(function(){ if (armed) return; armed = true; var go = function(){ armed = false; v.play().catch(function(){}); }; addEventListener('touchstart', go, { once: true, passive: true }); addEventListener('click', go, { once: true }); }); }
+  function state(){ window.dispatchEvent(new CustomEvent('dgs:state', { detail: { playing: playing } })); }
+  function frame(now){
+    var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (t < PLAYAT){
+      if (playing) t += dt;
+      if (!v.paused) v.pause();
+      if (v.currentTime > .05 && t < PLAYAT) v.currentTime = 0;
+      if (t >= PLAYAT && playing){ v.currentTime = V0; tryPlay(); }
+    } else {
+      if (playing && v.paused && !v.ended) tryPlay();
+      if (!playing && !v.paused) v.pause();
+      t = Math.min(END, PLAYAT + Math.max(0, v.currentTime - V0));
+      if (v.ended) t = END;
+    }
+    var vt = t < PLAYAT ? 0 : v.currentTime;
+    cardAt(t);
+    if (phone){ var k = Math.max(0, Math.min(1, (vt - 10) / 1.6)); k = k * k * (3 - 2 * k); v.style.objectPosition = (34 + 8 * k) + '% 50%'; }
+    window.dispatchEvent(new CustomEvent('dgs:progress', { detail: { p: Math.min(1.05, t / END), day: (vt >= DAY && vt < DUSK) ? 1 : 0 } }));
+    var moving = playing && t < END;
+    raf = (visible && !document.hidden && moving) ? requestAnimationFrame(frame) : 0;
+    if (!raf){ last = 0; if (!v.paused) v.pause(); }
+  }
+  function kick(){ if (!raf && ready){ last = 0; raf = requestAnimationFrame(frame); } state(); }
+  addEventListener('dgs:control', function(e){
+    var c = e.detail;
+    if (c === 'toggle'){ playing = !playing; if (t >= END && playing){ t = 0; v.currentTime = 0; } }
+    else if (c === 'replay'){ t = 0; v.pause(); v.currentTime = 0; playing = true; }
+    else if (c === 'steps'){ t = 2; v.pause(); v.currentTime = 0; playing = true; }
+    if (!playing) v.pause();
+    kick(); if (!raf) frame(performance.now());
+  });
+  /* test hook: jump the clock to x seconds and hold */
+  window.dgsSeek = function(x){ playing = false; v.pause(); t = x; v.currentTime = x < PLAYAT ? 0 : V0 + (x - PLAYAT); v.addEventListener('seeked', function(){ frame(performance.now()); }, { once: true }); frame(performance.now()); state(); };
+  new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) kick(); }, { threshold: .05 }).observe(journey);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) kick(); });
+})();
+</script>
+<script>
+/* sample the bottom rows of the film a few times a second and ease the band colour toward them */
+(function(){
+  var v = document.getElementById('film'), root = document.documentElement;
+  if (!v) return;
+  var c = document.createElement('canvas'); c.width = 32; c.height = 18;
+  var g = c.getContext('2d', { willReadFrequently: true }), cur = null, tgt = null, ok = true;
+  function sample(){
+    if (!ok || v.readyState < 2) return;
+    try {
+      g.drawImage(v, 0, 0, 32, 18);
+      var d = g.getImageData(0, 15, 32, 3).data, r = 0, gg = 0, b = 0, n = d.length / 4;
+      for (var i = 0; i < d.length; i += 4){ r += d[i]; gg += d[i+1]; b += d[i+2]; }
+      tgt = [r / n, gg / n, b / n];
+    } catch(e){ ok = false; }
+  }
+  function tick(){
+    if (tgt){
+      if (!cur) cur = tgt.slice();
+      for (var i = 0; i < 3; i++) cur[i] += (tgt[i] - cur[i]) * .12;
+      root.style.setProperty('--edge', Math.round(cur[0]) + ' ' + Math.round(cur[1]) + ' ' + Math.round(cur[2]));
+    }
+    requestAnimationFrame(tick);
+  }
+  setInterval(sample, 120); v.addEventListener('seeked', sample); v.addEventListener('loadeddata', sample);
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>
+document.querySelectorAll('.svc .row').forEach(function(b){b.addEventListener('click',function(){
+  var li=b.parentNode,open=!li.classList.contains('open');
+  document.querySelectorAll('.svc li.open').forEach(function(o){o.classList.remove('open');o.querySelector('.row').setAttribute('aria-expanded','false')});
+  if(open){li.classList.add('open');b.setAttribute('aria-expanded','true')}
+})});
+</script>
+<script>
+/* to an inner page: fade out, then load, so there is no hard cut */
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest('a[href]');if(!a||a.target==='_blank')return;
+  var u;try{u=new URL(a.href,location.href)}catch(x){return}
+  if(u.origin!==location.origin||!/\.html$/.test(u.pathname)||u.pathname===location.pathname)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  e.preventDefault();
+  document.documentElement.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-out',fill:'forwards'}).finished.then(function(){location.href=u.href});
+});
+addEventListener('pageshow',function(e){if(e.persisted)document.documentElement.getAnimations().forEach(function(a){a.cancel()})});
+</script>
+</body>
+</html>
