@@ -236,3 +236,6 @@ main img{transition:opacity .45s ease}
 @keyframes pagein{from{opacity:0}}
 body{animation:pagein .35s ease-out}
 @media (prefers-reduced-motion:reduce){body{animation:none}main img{transition:none}}
+.pfacts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:26px}
+.pfacts .fig{font-size:clamp(1.5rem,2.6vw,2.2rem)}
+.card p.lead+p.lead{margin-top:12px}
