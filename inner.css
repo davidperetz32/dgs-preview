@@ -239,3 +239,6 @@ body{animation:pagein .35s ease-out}
 .pfacts{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:26px}
 .pfacts .fig{font-size:clamp(1.5rem,2.6vw,2.2rem)}
 .card p.lead+p.lead{margin-top:12px}
+.reg{margin-top:28px;font-size:1.05rem}
+.reg+.chips{margin-top:12px;gap:8px}
+.reg+.chips li{padding:7px 14px}
