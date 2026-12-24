@@ -111,6 +111,7 @@ body:not(.tone-light) .top{--bg-top:var(--night)}
 #film,.film-0{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;display:block;transform-origin:42% 8%}
 #film{will-change:transform,opacity}
 @media (max-width:760px){#film,.film-0{object-position:34% 50%;transform-origin:50% 8%}}
+@media (max-width:760px) and (max-aspect-ratio:3/5){#film,.film-0{object-position:50% 50%}}
 
 /* the grid-connection request: a paper card on the empty side of the frame, stamped "approved" */
 .iec{position:absolute;inset-inline-start:var(--pad);top:clamp(136px,18vh,176px);width:min(300px,calc(100% - 2*var(--pad)));z-index:2;
@@ -450,8 +451,8 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
 <main id="top">
   <div class="journey" id="journey" data-tone="dark">
     <div class="stage">
-      <img class="film-0" src="video/first-v7.jpg" alt="" aria-hidden="true">
-      <video id="film" muted playsinline preload="auto" poster="video/first-v7.jpg" aria-hidden="true"></video>
+      <picture><source media="(max-width:760px) and (max-aspect-ratio:3/5)" srcset="video/first-tall-v9.jpg"><img class="film-0" src="video/first-v9.jpg" alt="" aria-hidden="true"></picture>
+      <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
       <div class="fallback"><img src="img/hero.jpg" alt="פאנלים סולאריים שהקימה DGS על גג מבנה ציבור בלשם"></div>
       <div class="scrim"></div>
 
@@ -756,36 +757,37 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
 })();
 </script>
 <script>
-/* the opening film: one seamless loop (made in Muse, opening slowed by video-plan/retime_loop.py). The camera climbs from the street, the roof is built,
+/* the opening film: one seamless loop (made in Muse, prepared by video-plan/retime_loop.py). The camera climbs from the street, the roof is built,
    it comes down to the inverter, enters the sky reflected in the window and comes out of the night sky at the first frame.
    The film's own clock drives the headline, the steps and the approval card. */
 (function(){
   var journey = document.querySelector('.journey'), v = document.getElementById('film'), card = journey.querySelector('.iec');
   var rows = card ? [].slice.call(card.querySelectorAll('li')) : [];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(max-width: 760px)').matches;
+  var tall = matchMedia('(max-width: 760px) and (max-aspect-ratio: 3/5)').matches;   // phones held upright get their own film, with the pan baked in
   /* film second -> place in the story (the data-a / data-b marks of the captions) */
-  var MAP = [[0,0],[1.7,.109],[2.65,.208],[3.7,.355],[4.9,.492],[8,.71],[10.3,.891],[12.3,1.07],[12.65,1.1]];
-  var BACK = 14.75, FULL = 15.5;             // the headline returns while the house is revealed
-  var XPOS = [[0,34],[3.5,34],[5.1,46],[7.2,50],[8.3,74],[9,72],[9.4,61],[9.75,50],[10.1,46],[11.7,46],[12.2,64],[12.55,56],[13.2,50],[15.7,34]];      // phone: which part of the wide frame is shown
+  var MAP = [[0,0],[1.25,0.109],[2.16,0.208],[3.21,0.355],[4.16,0.492],[7.05,0.71],[11.22,0.891],[13.13,1.07],[13.92,1.1]];
+  var BACK = 16.65, FULL = 17.5;             // the headline returns while the house is revealed
+  var XPOS = [[0,34],[3.04,34],[4.32,46],[6.03,50],[7.55,74],[8.98,72],[9.68,61],[10.16,50],[10.51,46],[11.91,46],[12.92,64],[13.71,56],[14.92,50],[17.72,34]];      // phone: which part of the wide frame is shown
   function at(m, x){ for (var i = 1; i < m.length; i++) if (x < m[i][0]){ var k = (x - m[i-1][0]) / (m[i][0] - m[i-1][0]); return m[i-1][1] + (m[i][1] - m[i-1][1]) * k; } return m[m.length-1][1]; }
   var ease = function(a, b, x){ var k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
   var playing = true, raf = 0, visible = true, ready = false;
   function fail(){ journey.classList.add('no-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); }
   function show(){ if (ready) return; ready = true; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); kick(); }
   v.addEventListener('error', fail, true);
-  if (reduce){ v.poster = 'video/last-v7.jpg'; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); return; }
+  if (reduce){ v.poster = 'video/last-v9.jpg'; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); return; }
   v.muted = true; v.loop = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.src = phone ? 'video/hero-1280-v7.mp4' : 'video/hero-1920-v7.mp4';
+  v.src = tall ? 'video/hero-tall-v9.mp4' : 'video/hero-1920-v9.mp4';
   v.addEventListener('loadeddata', show, { once: true });
   setTimeout(show, 6000);            // slow network: the headline stands on the poster, the film joins when it can
 
   function cardAt(x){
     if (!card) return;
-    var on = x >= 2.6 && x < 3.75;
+    var on = x >= 2.11 && x < 3.41;
     card.classList.toggle('on', on);
-    card.classList.toggle('out', x >= 3.75 && x < 4.6);
-    rows.forEach(function(r, i){ r.classList.toggle('ok', x >= 2.75 + i * .17 && x < 4.6); });
-    card.classList.toggle('stamped', x >= 3.25 && x < 4.6);
+    card.classList.toggle('out', x >= 3.41 && x < 3.92);
+    rows.forEach(function(r, i){ r.classList.toggle('ok', x >= 2.27 + i * .18 && x < 3.92); });
+    card.classList.toggle('stamped', x >= 2.79 && x < 3.92);
   }
   var armed = false;
   function tryPlay(){ v.play().catch(function(){ if (armed) return; armed = true; var go = function(){ armed = false; if (playing && visible) v.play().catch(function(){}); }; addEventListener('touchstart', go, { once: true, passive: true }); addEventListener('click', go, { once: true }); }); }
@@ -793,7 +795,7 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
   function draw(){
     var x = v.currentTime, home = x >= BACK;
     cardAt(x);
-    if (phone) v.style.objectPosition = at(XPOS, x).toFixed(2) + '% 50%';
+    if (phone && !tall) v.style.objectPosition = at(XPOS, x).toFixed(2) + '% 50%';
     window.dispatchEvent(new CustomEvent('dgs:progress', { detail: { p: home ? 0 : at(MAP, x), intro: home ? ease(BACK, FULL, x) : 1, day: 0 } }));
   }
   function frame(){
@@ -807,7 +809,7 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
   addEventListener('dgs:control', function(e){
     var c = e.detail;
     if (c === 'toggle') playing = !playing;
-    else { playing = true; v.currentTime = c === 'steps' ? 1.75 : 0; }
+    else { playing = true; v.currentTime = c === 'steps' ? 1.31 : 0; }
     kick();
   });
   /* test hook: jump the film to x seconds and hold */
