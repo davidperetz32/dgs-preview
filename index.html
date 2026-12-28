@@ -371,6 +371,15 @@ body.tone-light .top{--bg-top:rgba(255,255,255,.6)}
 .end{background:none;padding-bottom:clamp(20px,3vw,40px)}
 .end>.in{background:rgba(8,32,50,.55)!important;border-color:rgba(255,255,255,.18)!important;color:var(--day)}
 .foot{margin-top:clamp(48px,7vw,96px)}
+/* while one film replaces the other the last picture stays up */
+.film-hold{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;pointer-events:none}
+.film-still .cue,.film-still .ctl{visibility:hidden}
+/* a computer that cannot keep up: no blurred glass and no drifting colours */
+.lite .sky i{animation:none}
+.lite .top::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg-top,transparent) 92%,transparent)}
+.lite .nums>.in,.lite main>section>.in,.lite .count{backdrop-filter:none;-webkit-backdrop-filter:none}
+.lite .nums>.in,.lite main>section>.in{background:rgba(255,255,255,.72)}
+.lite .ddm{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
 @media (max-width:600px){.nums>.in,main>section>.in{border-radius:24px;width:calc(100% - 24px)}}
 @media (prefers-reduced-motion:reduce){.sky i{animation:none}}
 @media (prefers-reduced-transparency:reduce){.nums>.in,main>section>.in{backdrop-filter:none;-webkit-backdrop-filter:none;background:#f4f1ec}.end>.in{background:#0b2f46!important}}
@@ -451,7 +460,7 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
 <main id="top">
   <div class="journey" id="journey" data-tone="dark">
     <div class="stage">
-      <picture><source media="(max-width:760px) and (max-aspect-ratio:3/5)" srcset="video/first-tall-v9.jpg"><img class="film-0" src="video/first-v9.jpg" alt="" aria-hidden="true"></picture>
+      <picture><source media="(max-width:760px) and (max-aspect-ratio:3/5)" srcset="video/first-tall-v12.jpg"><img class="film-0" src="video/first-v12.jpg" alt="" aria-hidden="true"></picture>
       <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
       <div class="fallback"><img src="img/hero.jpg" alt="פאנלים סולאריים שהקימה DGS על גג מבנה ציבור בלשם"></div>
       <div class="scrim"></div>
@@ -657,16 +666,18 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
   var count = journey.querySelector('.count'), cn = count.querySelector('.cn'), lastN = -1;
   var sm = function(e0, e1, x){ var t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
   function vis(el, p){ var a = +el.dataset.a, b = +el.dataset.b, f = .028; return a <= 0 ? 1 - sm(b - f * 2, b, p) : sm(a, a + f, p) * (1 - sm(b - f, b, p)); }
+  var was = {}, put = function(k, v, go){ if (was[k] !== v){ was[k] = v; go(v); } };      // touch the page only when something really changed
   window.addEventListener('dgs:progress', function(e){
     if (journey.classList.contains('still')) return;
     var p = e.detail.p, day = e.detail.day, n = 0;
-    var hv = vis(hero, p) * (e.detail.intro == null ? 1 : e.detail.intro); hero.style.opacity = hv; hero.style.transform = 'translateY(' + (-(1 - hv) * 30) + 'px)';
-    hero.style.visibility = hv < .01 ? 'hidden' : 'visible';
-    caps.forEach(function(c, i){ var v = vis(c, p); c.style.opacity = v; c.style.transform = 'translateY(' + ((1 - v) * 14) + 'px)'; if (v > .5) n = i + 1; });
-    count.classList.toggle('on', n > 0);
+    put('hero', +(vis(hero, p) * (e.detail.intro == null ? 1 : e.detail.intro)).toFixed(3), function(v){
+      hero.style.opacity = v; hero.style.transform = 'translateY(' + (-(1 - v) * 30) + 'px)'; hero.style.visibility = v < .01 ? 'hidden' : 'visible'; });
+    caps.forEach(function(c, i){ var v = +vis(c, p).toFixed(3); if (v > .5) n = i + 1;
+      put('cap' + i, v, function(){ c.style.opacity = v; c.style.transform = 'translateY(' + ((1 - v) * 14) + 'px)'; }); });
+    put('on', n > 0, function(v){ count.classList.toggle('on', v); });
     if (n && n !== lastN){ lastN = n; cn.textContent = '0' + n; }
-    var isDay = day > .55; journey.classList.toggle('is-day', isDay); journey.dataset.tone = isDay ? 'light' : 'dark'; tone();
-    document.querySelector('meta[name=theme-color]').content = isDay ? '#f4efe6' : '#0a0f15';
+    put('day', day > .55, function(v){ journey.classList.toggle('is-day', v); journey.dataset.tone = v ? 'light' : 'dark'; tone();
+      document.querySelector('meta[name=theme-color]').content = v ? '#f4efe6' : '#0a0f15'; });
   });
   window.addEventListener('dgs:scene-ready', function(){
     if (journey.classList.contains('no-3d')) { hero.style.opacity = 1; }
@@ -757,7 +768,7 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
 })();
 </script>
 <script>
-/* the opening film: one seamless loop (made in Muse, prepared by video-plan/retime_loop.py). The camera climbs from the street, the roof is built,
+/* the opening film: one seamless loop (made in Muse, cleaned, prepared by video-plan/smooth_loop.py). The camera climbs from the street, the roof is built,
    it comes down to the inverter, enters the sky reflected in the window and comes out of the night sky at the first frame.
    The film's own clock drives the headline, the steps and the approval card. */
 (function(){
@@ -775,10 +786,58 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
   function fail(){ journey.classList.add('no-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); }
   function show(){ if (ready) return; ready = true; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); kick(); }
   v.addEventListener('error', fail, true);
-  if (reduce){ v.poster = 'video/last-v9.jpg'; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); return; }
+  function still(){ journey.classList.add('film-still'); v.removeAttribute('src'); v.load(); v.poster = tall ? 'video/first-tall-v12.jpg' : 'video/first-v12.jpg'; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); }
+  if (reduce){ still(); return; }
   v.muted = true; v.loop = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.src = tall ? 'video/hero-tall-v9.mp4' : 'video/hero-1920-v9.mp4';
-  v.addEventListener('loadeddata', show, { once: true });
+  /* Two films: the full one (60 frames a second) and a light one (30 a second, smaller) for computers that cannot keep up.
+     The first guess comes from what the browser says about the machine and the line; after that the film itself is watched:
+     too many dropped frames, or stops to load, and the light film takes over at the same moment. If that one stutters too, a still picture stays. */
+  var FILM = tall ? { full: 'video/hero-tall-v12.mp4', light: 'video/hero-tall-light-v12.mp4', w: 608, h: 1080 } : { full: 'video/hero-1920-v12.mp4', light: 'video/hero-1280-v12.mp4', w: 1920, h: 1080 };
+  var level = '', stopped = false, KEY = 'dgs-film-12';
+  var recall = function(){ try { return sessionStorage.getItem(KEY); } catch(e){ return null; } }, keep = function(x){ if (forced) return; try { sessionStorage.setItem(KEY, x); } catch(e){} };
+  function light(){ document.documentElement.classList.add('lite'); }                // the page's own heavy effects rest too
+  function use(x){
+    if (stopped || level === x) return;
+    if (!level){ level = x; v.src = FILM[x]; v.addEventListener('loadeddata', show, { once: true }); return; }
+    level = x; keep(x); light();
+    var t = v.currentTime, c = document.createElement('canvas'), done = false;      // the last picture stays up while the other film loads
+    c.width = v.videoWidth || 1280; c.height = v.videoHeight || 720; c.className = 'film-hold';
+    try { c.getContext('2d').drawImage(v, 0, 0); c.style.objectPosition = getComputedStyle(v).objectPosition; v.parentNode.insertBefore(c, v.nextSibling); } catch(e){}
+    var off = function(){ if (done) return; done = true; requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.remove(); }); }); };
+    v.addEventListener('loadedmetadata', function(){ v.currentTime = t; }, { once: true });
+    v.addEventListener('seeked', function(){ if (playing && visible) tryPlay(); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(off); else off(); setTimeout(off, 1500); }, { once: true });
+    v.src = FILM[x]; v.load();
+  }
+  function giveUp(){ stopped = true; playing = false; keep('still'); light(); cancelAnimationFrame(raf); raf = 0; still(); if (card) card.classList.remove('on', 'out', 'stamped');
+    window.dispatchEvent(new CustomEvent('dgs:progress', { detail: { p: 0, intro: 1, day: 0 } })); state(); }
+  var forced = (location.search.match(/[?&]film=(full|light|still)/) || [])[1];
+  (function(){
+    var was = forced || recall(), net = navigator.connection || {};
+    if (was === 'still'){ setTimeout(giveUp, 0); return; }
+    if (was === 'light' || net.saveData || /2g|3g/.test(net.effectiveType || '') || (navigator.hardwareConcurrency || 8) < 4 || (navigator.deviceMemory || 8) < 4){ light(); use('light'); return; }
+    if (forced || !navigator.mediaCapabilities){ use('full'); return; }
+    var late = setTimeout(function(){ if (!level) use('full'); }, 400);
+    navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="avc1.64002a"', width: FILM.w, height: FILM.h, bitrate: 9000000, framerate: 60 } })
+      .then(function(q){ clearTimeout(late); if (!level) use(q.supported && !q.smooth ? 'light' : 'full'); }, function(){ clearTimeout(late); if (!level) use('full'); });
+  })();
+  /* the watch: every two seconds of real playing */
+  (function(){
+    var bad = 0, stops = 0, last = null, warm = 0;
+    v.addEventListener('waiting', function(){ if (ready && !stopped && !v.seeking && v.currentTime > .5) stops++; });
+    var count = function(){ if (v.getVideoPlaybackQuality){ var q = v.getVideoPlaybackQuality(); return [q.totalVideoFrames, q.droppedVideoFrames]; } return null; };
+    var id = setInterval(function(){
+      if (stopped){ clearInterval(id); return; }
+      var c = count(), run = playing && visible && ready && !v.paused && !document.hidden && !v.seeking;
+      if (!run || !c){ last = null; return; }
+      if (warm++ < 1){ stops = 0; return; }              // the page itself is still settling
+      if (last && last[2] === level && c[0] >= last[0]){
+        var n = c[0] - last[0], d = c[1] - last[1];
+        if (n > 20) bad = d / n > .12 ? bad + 1 : Math.max(0, bad - .5);
+        if (bad >= 2 || stops >= 2){ bad = 0; stops = 0; last = null; if (forced) return; if (level === 'full') use('light'); else giveUp(); return; }
+      }
+      last = [c[0], c[1], level];
+    }, 2000);
+  })();
   setTimeout(show, 6000);            // slow network: the headline stands on the poster, the film joins when it can
 
   function cardAt(x){
@@ -805,9 +864,9 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
     if (!run && !v.paused) v.pause();
     raf = run ? requestAnimationFrame(frame) : 0;
   }
-  function kick(){ if (!raf && ready) raf = requestAnimationFrame(frame); state(); }
+  function kick(){ if (!raf && ready && !stopped) raf = requestAnimationFrame(frame); state(); }
   addEventListener('dgs:control', function(e){
-    var c = e.detail;
+    var c = e.detail; if (stopped) return;
     if (c === 'toggle') playing = !playing;
     else { playing = true; v.currentTime = c === 'steps' ? 1.31 : 0; }
     kick();
@@ -819,31 +878,21 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
 })();
 </script>
 <script>
-/* sample the bottom rows of the film a few times a second and ease the band colour toward them */
+/* the band under the film follows the colour of the film's bottom edge. The colours were measured when the film was made, one every half second:
+   reading them from the playing video made slower computers stutter */
 (function(){
-  var v = document.getElementById('film'), root = document.documentElement;
-  if (!v) return;
-  var c = document.createElement('canvas'); c.width = 32; c.height = 18;
-  var g = c.getContext('2d', { willReadFrequently: true }), cur = null, tgt = null, ok = true;
-  function sample(){
-    if (!ok || v.readyState < 2) return;
-    try {
-      g.drawImage(v, 0, 0, 32, 18);
-      var d = g.getImageData(0, 15, 32, 3).data, r = 0, gg = 0, b = 0, n = d.length / 4;
-      for (var i = 0; i < d.length; i += 4){ r += d[i]; gg += d[i+1]; b += d[i+2]; }
-      tgt = [r / n, gg / n, b / n];
-    } catch(e){ ok = false; }
+  var v = document.getElementById('film'), stage = document.querySelector('.stage'), nums = document.querySelector('.nums'), last = '';
+  var C = [[62,58,62],[63,59,62],[62,58,59],[60,54,49],[60,51,41],[57,46,35],[59,48,39],[70,65,63],[83,81,84],[102,97,100],[108,102,103],[116,110,109],[118,113,111],[114,109,106],[110,106,100],[106,100,92],[114,105,94],[104,94,78],[119,103,77],[145,125,101],[112,99,82],[104,92,78],[103,91,76],[104,91,75],[107,88,66],[106,94,77],[155,138,121],[176,158,139],[150,140,126],[106,103,93],[106,131,153],[105,111,152],[50,60,104],[40,39,58],[59,57,59],[55,46,35],[61,57,57],[62,58,62]];
+  if (!v || !stage) return;
+  function set(){
+    if (document.hidden) return;
+    var x = v.currentTime * 2, i = Math.floor(x) % C.length, k = x - Math.floor(x), a = C[i], b = C[(i + 1) % C.length];
+    var c = a.map(function(q, j){ return Math.round(q + (b[j] - q) * k); }).join(' ');
+    if (c === last) return; last = c;
+    stage.style.setProperty('--edge', c); if (nums && nums.getBoundingClientRect().top < innerHeight) nums.style.setProperty('--edge', c);
   }
-  function tick(){
-    if (tgt){
-      if (!cur) cur = tgt.slice();
-      for (var i = 0; i < 3; i++) cur[i] += (tgt[i] - cur[i]) * .12;
-      root.style.setProperty('--edge', Math.round(cur[0]) + ' ' + Math.round(cur[1]) + ' ' + Math.round(cur[2]));
-    }
-    requestAnimationFrame(tick);
-  }
-  setInterval(sample, 120); v.addEventListener('seeked', sample); v.addEventListener('loadeddata', sample);
-  requestAnimationFrame(tick);
+  set(); if (nums) nums.style.setProperty('--edge', last);
+  setInterval(set, 120); v.addEventListener('seeked', set);
 })();
 </script>
 <script>
