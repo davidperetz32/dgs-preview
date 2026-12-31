@@ -460,7 +460,7 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
 <main id="top">
   <div class="journey" id="journey" data-tone="dark">
     <div class="stage">
-      <picture><source media="(max-width:760px) and (max-aspect-ratio:3/5)" srcset="video/first-tall-v12.jpg"><img class="film-0" src="video/first-v12.jpg" alt="" aria-hidden="true"></picture>
+      <picture><source media="(max-width:760px) and (max-aspect-ratio:3/5)" srcset="video/first-tall-v18.jpg"><img class="film-0" src="video/first-v18.jpg" alt="" aria-hidden="true"></picture>
       <video id="film" muted playsinline preload="auto" aria-hidden="true"></video>
       <div class="fallback"><img src="img/hero.jpg" alt="פאנלים סולאריים שהקימה DGS על גג מבנה ציבור בלשם"></div>
       <div class="scrim"></div>
@@ -786,14 +786,14 @@ addEventListener("pagereveal",function(e){if(e.viewTransition&&window.navigation
   function fail(){ journey.classList.add('no-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); }
   function show(){ if (ready) return; ready = true; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); kick(); }
   v.addEventListener('error', fail, true);
-  function still(){ journey.classList.add('film-still'); v.removeAttribute('src'); v.load(); v.poster = tall ? 'video/first-tall-v12.jpg' : 'video/first-v12.jpg'; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); }
+  function still(){ journey.classList.add('film-still'); v.removeAttribute('src'); v.load(); v.poster = tall ? 'video/first-tall-v18.jpg' : 'video/first-v18.jpg'; journey.classList.add('has-3d'); window.dispatchEvent(new Event('dgs:scene-ready')); }
   if (reduce){ still(); return; }
   v.muted = true; v.loop = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
   /* Two films: the full one (60 frames a second) and a light one (30 a second, smaller) for computers that cannot keep up.
      The first guess comes from what the browser says about the machine and the line; after that the film itself is watched:
      too many dropped frames, or stops to load, and the light film takes over at the same moment. If that one stutters too, a still picture stays. */
-  var FILM = tall ? { full: 'video/hero-tall-v12.mp4', light: 'video/hero-tall-light-v12.mp4', w: 608, h: 1080 } : { full: 'video/hero-1920-v12.mp4', light: 'video/hero-1280-v12.mp4', w: 1920, h: 1080 };
-  var level = '', stopped = false, KEY = 'dgs-film-12';
+  var FILM = tall ? { full: 'video/hero-tall-v18.mp4', light: 'video/hero-tall-light-v18.mp4', w: 608, h: 1080 } : { full: 'video/hero-1920-v18.mp4', light: 'video/hero-1280-v18.mp4', w: 1920, h: 1080 };
+  var level = '', stopped = false, KEY = 'dgs-film-18';
   var recall = function(){ try { return sessionStorage.getItem(KEY); } catch(e){ return null; } }, keep = function(x){ if (forced) return; try { sessionStorage.setItem(KEY, x); } catch(e){} };
   function light(){ document.documentElement.classList.add('lite'); }                // the page's own heavy effects rest too
   function use(x){
